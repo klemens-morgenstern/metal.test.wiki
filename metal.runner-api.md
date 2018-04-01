@@ -2,14 +2,8 @@
 
  Members                        | Descriptions                                
 --------------------------------|---------------------------------------------
-`define `[`BOOST_COROUTINE_NO_DEPRECATION_WARNING`](#interpreter__impl_8hpp_1a80ac0ebc95e09dd5d1eabd10d4037446)            | 
-`define `[`BOOST_COROUTINE_NO_DEPRECATION_WARNING`](#gdb_2process_8cpp_1a80ac0ebc95e09dd5d1eabd10d4037446)            | 
-`define `[`__assume`](#frame__impl_8cpp_1a8438faf28b451445085aaf82ba48c00e)            | 
-`define `[`BOOST_COROUTINE_NO_DEPRECATION_WARNING`](#interpreter_8cpp_1a80ac0ebc95e09dd5d1eabd10d4037446)            | 
-`define `[`BOOST_COROUTINE_NO_DEPRECATION_WARNING`](#interpreter2_8cpp_1a80ac0ebc95e09dd5d1eabd10d4037446)            | 
-`define `[`__assume`](#output_8cpp_1afabb171b0c3e570f4d70798f68784502)            | 
-`public BOOST_SYMBOL_EXPORT void `[`metal_dbg_setup_bps`](#plugin_8hpp_1adc698561e0438e28e5277b0cc0f8e306)`(std::vector< std::unique_ptr< `[`metal::debug::break_point`](#classmetal_1_1debug_1_1break__point)` >> & bps)`            | This function is the central function needed to provide a break-point plugin.
-`public BOOST_SYMBOL_EXPORT void `[`metal_dbg_setup_options`](#plugin_8hpp_1ae47976fd584ac686d96c7ced51a60954)`(boost::program_options::options_description & po)`            | This function can be used to add program options for the plugin.
+`void `[`metal_dbg_setup_bps`](#plugin_8hpp_1adc698561e0438e28e5277b0cc0f8e306)`(std::vector< std::unique_ptr< `[`metal::debug::break_point`](#classmetal_1_1debug_1_1break__point)` >> & bps)`            | This function is the central function needed to provide a break-point plugin.
+`void `[`metal_dbg_setup_options`](#plugin_8hpp_1ae47976fd584ac686d96c7ced51a60954)`(boost::program_options::options_description & po)`            | This function can be used to add program options for the plugin.
 `namespace `[`metal::debug`](#namespacemetal_1_1debug) | 
 `namespace `[`metal::gdb`](#namespacemetal_1_1gdb) | 
 `namespace `[`metal::gdb::mi2`](#namespacemetal_1_1gdb_1_1mi2) | 
@@ -17,19 +11,7 @@
 
 ## Members
 
-#### `define `[`BOOST_COROUTINE_NO_DEPRECATION_WARNING`](#interpreter__impl_8hpp_1a80ac0ebc95e09dd5d1eabd10d4037446) 
-
-#### `define `[`BOOST_COROUTINE_NO_DEPRECATION_WARNING`](#gdb_2process_8cpp_1a80ac0ebc95e09dd5d1eabd10d4037446) 
-
-#### `define `[`__assume`](#frame__impl_8cpp_1a8438faf28b451445085aaf82ba48c00e) 
-
-#### `define `[`BOOST_COROUTINE_NO_DEPRECATION_WARNING`](#interpreter_8cpp_1a80ac0ebc95e09dd5d1eabd10d4037446) 
-
-#### `define `[`BOOST_COROUTINE_NO_DEPRECATION_WARNING`](#interpreter2_8cpp_1a80ac0ebc95e09dd5d1eabd10d4037446) 
-
-#### `define `[`__assume`](#output_8cpp_1afabb171b0c3e570f4d70798f68784502) 
-
-#### `public BOOST_SYMBOL_EXPORT void `[`metal_dbg_setup_bps`](#plugin_8hpp_1adc698561e0438e28e5277b0cc0f8e306)`(std::vector< std::unique_ptr< `[`metal::debug::break_point`](#classmetal_1_1debug_1_1break__point)` >> & bps)` 
+#### `void `[`metal_dbg_setup_bps`](#plugin_8hpp_1adc698561e0438e28e5277b0cc0f8e306)`(std::vector< std::unique_ptr< `[`metal::debug::break_point`](#classmetal_1_1debug_1_1break__point)` >> & bps)` 
 
 This function is the central function needed to provide a break-point plugin.
 
@@ -47,7 +29,7 @@ This function can be used to add program options for the plugin.
 `class `[`metal::debug::interpreter`](#classmetal_1_1debug_1_1interpreter) | 
 `class `[`metal::debug::interpreter_impl`](#classmetal_1_1debug_1_1interpreter__impl) | 
 `class `[`metal::debug::process`](#classmetal_1_1debug_1_1process) | 
-`struct `[`metal::debug::address_info`](#structmetal_1_1debug_1_1address__info) | �nformation about a certain address in the program, i.e in source code.
+`struct `[`metal::debug::address_info`](#structmetal_1_1debug_1_1address__info) | Information about a certain address in the program, i.e in source code.
 `struct `[`metal::debug::arg`](#structmetal_1_1debug_1_1arg) | This type represents an argument passed to a function. It inherits var and adds the parameter identifier.
 `struct `[`metal::debug::backtrace_elem`](#structmetal_1_1debug_1_1backtrace__elem) | This class represents an entry in the backtrace.
 `struct `[`metal::debug::cstring_t`](#structmetal_1_1debug_1_1cstring__t) | This function represents a null-terminated string in gdb. Gdb can add a display for a c-string if a char* is passed to a function.
@@ -165,188 +147,6 @@ Destructor.
 #### `public  `[`interpreter`](#classmetal_1_1debug_1_1interpreter_1a204004507d682cd6ece67d4d48a53608)`() = default` 
 
 #### `public virtual  `[`~interpreter`](#classmetal_1_1debug_1_1interpreter_1ac32c906f673711d7a19e9d79e64daaf5)`() = default` 
-
-# class `metal::debug::interpreter_impl` 
-
-```
-class metal::debug::interpreter_impl
-  : public metal::debug::interpreter
-```  
-
-## Summary
-
- Members                        | Descriptions                                
---------------------------------|---------------------------------------------
-`public inline void `[`enable_debug`](#classmetal_1_1debug_1_1interpreter__impl_1adb24274a1e7561724604230ba7b2a579)`()` | 
-`public inline  `[`interpreter_impl`](#classmetal_1_1debug_1_1interpreter__impl_1a3da685071a6cb91557f197f284f2e126)`(boost::process::async_pipe & out,boost::process::async_pipe & in,boost::asio::yield_context & yield_,std::ostream & fwd)` | 
-`public std::vector< std::string > `[`communicate`](#classmetal_1_1debug_1_1interpreter__impl_1a686f1f23d6db1c36cc79f933f2cabb1c)`(const std::string & in,char delim)` | 
-`public std::vector< std::string > `[`communicate`](#classmetal_1_1debug_1_1interpreter__impl_1a15be10186bbc7329fffcfe66a04ffd7b)`(const std::string & in,const std::string & delim)` | 
-`public std::vector< std::string > `[`communicate`](#classmetal_1_1debug_1_1interpreter__impl_1a212e4aaa3636eb8d927378845611d2b0)`(const std::string & in,const boost::regex & expr)` | 
-`public virtual  `[`~interpreter_impl`](#classmetal_1_1debug_1_1interpreter__impl_1ae71c4794eb7772c79dd100631f57f15b)`() = default` | 
-`protected boost::process::async_pipe & `[`_out`](#classmetal_1_1debug_1_1interpreter__impl_1a08bfe1f728ad5d8a81045c71559dc624) | 
-`protected boost::process::async_pipe & `[`_in`](#classmetal_1_1debug_1_1interpreter__impl_1a0b72b4e6357354c771d6e439f7828f0c) | 
-`protected boost::asio::streambuf `[`_out_buf`](#classmetal_1_1debug_1_1interpreter__impl_1a2c0c5969641db3055faaf6903c61ce65) | 
-`protected std::string `[`_in_buf`](#classmetal_1_1debug_1_1interpreter__impl_1a54988177fc8a30314e3479eb147eb8d9) | 
-`protected boost::asio::yield_context & `[`_yield`](#classmetal_1_1debug_1_1interpreter__impl_1a538868cac22a05ff81b9e1de8007123d) | 
-`protected std::ostream & `[`_fwd`](#classmetal_1_1debug_1_1interpreter__impl_1abb854614818d4eaccb81494a541734ec) | 
-`protected bool `[`_debug`](#classmetal_1_1debug_1_1interpreter__impl_1ac0d067655e6845840ffee8918cab558a) | 
-
-## Members
-
-#### `public inline void `[`enable_debug`](#classmetal_1_1debug_1_1interpreter__impl_1adb24274a1e7561724604230ba7b2a579)`()` 
-
-#### `public inline  `[`interpreter_impl`](#classmetal_1_1debug_1_1interpreter__impl_1a3da685071a6cb91557f197f284f2e126)`(boost::process::async_pipe & out,boost::process::async_pipe & in,boost::asio::yield_context & yield_,std::ostream & fwd)` 
-
-#### `public std::vector< std::string > `[`communicate`](#classmetal_1_1debug_1_1interpreter__impl_1a686f1f23d6db1c36cc79f933f2cabb1c)`(const std::string & in,char delim)` 
-
-#### `public std::vector< std::string > `[`communicate`](#classmetal_1_1debug_1_1interpreter__impl_1a15be10186bbc7329fffcfe66a04ffd7b)`(const std::string & in,const std::string & delim)` 
-
-#### `public std::vector< std::string > `[`communicate`](#classmetal_1_1debug_1_1interpreter__impl_1a212e4aaa3636eb8d927378845611d2b0)`(const std::string & in,const boost::regex & expr)` 
-
-#### `public virtual  `[`~interpreter_impl`](#classmetal_1_1debug_1_1interpreter__impl_1ae71c4794eb7772c79dd100631f57f15b)`() = default` 
-
-#### `protected boost::process::async_pipe & `[`_out`](#classmetal_1_1debug_1_1interpreter__impl_1a08bfe1f728ad5d8a81045c71559dc624) 
-
-#### `protected boost::process::async_pipe & `[`_in`](#classmetal_1_1debug_1_1interpreter__impl_1a0b72b4e6357354c771d6e439f7828f0c) 
-
-#### `protected boost::asio::streambuf `[`_out_buf`](#classmetal_1_1debug_1_1interpreter__impl_1a2c0c5969641db3055faaf6903c61ce65) 
-
-#### `protected std::string `[`_in_buf`](#classmetal_1_1debug_1_1interpreter__impl_1a54988177fc8a30314e3479eb147eb8d9) 
-
-#### `protected boost::asio::yield_context & `[`_yield`](#classmetal_1_1debug_1_1interpreter__impl_1a538868cac22a05ff81b9e1de8007123d) 
-
-#### `protected std::ostream & `[`_fwd`](#classmetal_1_1debug_1_1interpreter__impl_1abb854614818d4eaccb81494a541734ec) 
-
-#### `protected bool `[`_debug`](#classmetal_1_1debug_1_1interpreter__impl_1ac0d067655e6845840ffee8918cab558a) 
-
-# class `metal::debug::process` 
-
-## Summary
-
- Members                        | Descriptions                                
---------------------------------|---------------------------------------------
-`public inline void `[`set_init_script`](#classmetal_1_1debug_1_1process_1a9f919e3d2dadc9edc774560b2966bd80)`(std::vector< std::string > && init_scripts)` | 
-`public inline void `[`set_init_scripts`](#classmetal_1_1debug_1_1process_1ad91b1fb4be2ec8b0f849b3f9e7710c45)`(const std::vector< std::string > & init_scripts)` | 
-`public inline bool `[`running`](#classmetal_1_1debug_1_1process_1ac14258312640260cd7f86e2488d33b53)`()` | 
-`public inline void `[`set_exit`](#classmetal_1_1debug_1_1process_1a6054e42b80962d6587582146d9111d81)`(int code)` | 
-`public inline void `[`set_program`](#classmetal_1_1debug_1_1process_1aa55a91b5936890e543eaffc7dcd57557)`(const std::string & program)` | 
-`public inline void `[`set_args`](#classmetal_1_1debug_1_1process_1a08e1ac6df03ecd9c1bc360e45e17036d)`(const std::vector< std::string > & args)` | 
-`public inline void `[`set_remote`](#classmetal_1_1debug_1_1process_1a8ea5012b493b87b55eefe972f7a9a84a)`(const std::string & remote)` | 
-`public inline void `[`enable_debug`](#classmetal_1_1debug_1_1process_1ac8be2363cae96d14f7be8ef4b467dff0)`()` | 
-`public inline std::ostream & `[`log`](#classmetal_1_1debug_1_1process_1a157a7e6e5dde646e135bca1b325fa5a5)`()` | 
-`public  `[`process`](#classmetal_1_1debug_1_1process_1a88db4bc2bfa8d2be67addcb5198f5fa6)`(const boost::filesystem::path & gdb,const std::string & exe,const std::vector< std::string > & args)` | 
-`public virtual  `[`~process`](#classmetal_1_1debug_1_1process_1a5020e0ca8aa97b834c70d1db2905fa79)`() = default` | 
-`public inline int `[`exit_code`](#classmetal_1_1debug_1_1process_1a160126cd979f378ccd30f76f7ae200e5)`()` | 
-`public inline void `[`set_log`](#classmetal_1_1debug_1_1process_1a94fd892188fee13ae1f81bc528d32b6c)`(const std::string & name)` | 
-`public inline void `[`set_timeout`](#classmetal_1_1debug_1_1process_1af2410cefbd812543a8ad09eb2aa0f7f7)`(int value)` | 
-`public inline void `[`add_break_point`](#classmetal_1_1debug_1_1process_1ab56cc8fe7395a0dbc3e5f41cb56053fa)`(std::unique_ptr< `[`break_point`](#classmetal_1_1debug_1_1break__point)` > && ptr)` | 
-`public inline void `[`add_break_points`](#classmetal_1_1debug_1_1process_1a4f42c9d8a7b28e9c9da794500924fc7e)`(std::vector< std::unique_ptr< `[`break_point`](#classmetal_1_1debug_1_1break__point)` >> && ptrs)` | 
-`public virtual void `[`run`](#classmetal_1_1debug_1_1process_1ab461d556c803dc09fabfa547198531ca)`()` | 
-`protected bool `[`_enable_debug`](#classmetal_1_1debug_1_1process_1aa1f2e416c32ea7373559c7c1a36993b2) | 
-`protected int `[`_time_out`](#classmetal_1_1debug_1_1process_1ac3c4966147a9f81751bd35cd6797d03b) | 
-`protected int `[`_exit_code`](#classmetal_1_1debug_1_1process_1a09475994e4e304ccf1b44a060bf1100e) | 
-`protected std::ofstream `[`_log`](#classmetal_1_1debug_1_1process_1a68a343aab4b31d7eb01d1f5018f83718) | 
-`protected boost::asio::io_service `[`_io_service`](#classmetal_1_1debug_1_1process_1a92529b74de0f942f4767e1ebdb89add4) | 
-`protected boost::asio::deadline_timer `[`_timer`](#classmetal_1_1debug_1_1process_1a5283bdd8d93e308dfa5ba7a3799c706c) | 
-`protected boost::process::async_pipe `[`_out`](#classmetal_1_1debug_1_1process_1a72692c05c445a1a2206c70465ee3708b) | 
-`protected boost::process::async_pipe `[`_in`](#classmetal_1_1debug_1_1process_1aa14ddd6053acd8dcb5936defecc8db81) | 
-`protected boost::process::async_pipe `[`_err`](#classmetal_1_1debug_1_1process_1aef094a5af3b6686a085e89c49a28f32b) | 
-`protected boost::asio::streambuf `[`_err_buf`](#classmetal_1_1debug_1_1process_1a03a87fc8f3b1cf12716126fe574c9bb6) | 
-`protected boost::asio::streambuf `[`_out_buf`](#classmetal_1_1debug_1_1process_1a13550e92d54c341146e6befafcc8cb66) | 
-`protected boost::process::child `[`_child`](#classmetal_1_1debug_1_1process_1a43ee2b13504e27897107eb6f2d276fcb) | 
-`protected std::string `[`_remote`](#classmetal_1_1debug_1_1process_1af7d5a00f1e1f376d0dc7b1d2ede1def7) | 
-`protected std::string `[`_program`](#classmetal_1_1debug_1_1process_1a49f58dd743ed2c6877e921660de6a37b) | 
-`protected std::vector< std::string > `[`_init_scripts`](#classmetal_1_1debug_1_1process_1a41d3e7e553e3c99651b2e11021d7738b) | 
-`protected int `[`_pid`](#classmetal_1_1debug_1_1process_1a4ec9469ceb399fa5c083f5328344517b) | 
-`protected std::vector< std::uint64_t > `[`_thread_id`](#classmetal_1_1debug_1_1process_1a8dc2b5ac4ade44c800cc8adffb5a7611) | 
-`protected std::vector< std::string > `[`_args`](#classmetal_1_1debug_1_1process_1abd663d14c675ed2f1e5e320700a58d32) | 
-`protected std::vector< std::unique_ptr< `[`break_point`](#classmetal_1_1debug_1_1break__point)` > > `[`_break_points`](#classmetal_1_1debug_1_1process_1ab72a2dbcb4bd581a09686674cd3d41e8) | 
-`protected bool `[`_exited`](#classmetal_1_1debug_1_1process_1a3377b9944fcf5a8bdd7637814ba48d6b) | 
-`protected void `[`_set_timer`](#classmetal_1_1debug_1_1process_1aa34b768100e550f388bdbf62f7e50eeb)`()` | 
-`protected inline virtual void `[`_terminate`](#classmetal_1_1debug_1_1process_1a520f7ccbd3100c385b94c8e664f95152)`()` | 
-`protected void `[`_run_impl`](#classmetal_1_1debug_1_1process_1a00b9d4d97d45fa46b3e106e652593aa7)`(boost::asio::yield_context & yield)` | 
-
-## Members
-
-#### `public inline void `[`set_init_script`](#classmetal_1_1debug_1_1process_1a9f919e3d2dadc9edc774560b2966bd80)`(std::vector< std::string > && init_scripts)` 
-
-#### `public inline void `[`set_init_scripts`](#classmetal_1_1debug_1_1process_1ad91b1fb4be2ec8b0f849b3f9e7710c45)`(const std::vector< std::string > & init_scripts)` 
-
-#### `public inline bool `[`running`](#classmetal_1_1debug_1_1process_1ac14258312640260cd7f86e2488d33b53)`()` 
-
-#### `public inline void `[`set_exit`](#classmetal_1_1debug_1_1process_1a6054e42b80962d6587582146d9111d81)`(int code)` 
-
-#### `public inline void `[`set_program`](#classmetal_1_1debug_1_1process_1aa55a91b5936890e543eaffc7dcd57557)`(const std::string & program)` 
-
-#### `public inline void `[`set_args`](#classmetal_1_1debug_1_1process_1a08e1ac6df03ecd9c1bc360e45e17036d)`(const std::vector< std::string > & args)` 
-
-#### `public inline void `[`set_remote`](#classmetal_1_1debug_1_1process_1a8ea5012b493b87b55eefe972f7a9a84a)`(const std::string & remote)` 
-
-#### `public inline void `[`enable_debug`](#classmetal_1_1debug_1_1process_1ac8be2363cae96d14f7be8ef4b467dff0)`()` 
-
-#### `public inline std::ostream & `[`log`](#classmetal_1_1debug_1_1process_1a157a7e6e5dde646e135bca1b325fa5a5)`()` 
-
-#### `public  `[`process`](#classmetal_1_1debug_1_1process_1a88db4bc2bfa8d2be67addcb5198f5fa6)`(const boost::filesystem::path & gdb,const std::string & exe,const std::vector< std::string > & args)` 
-
-#### `public virtual  `[`~process`](#classmetal_1_1debug_1_1process_1a5020e0ca8aa97b834c70d1db2905fa79)`() = default` 
-
-#### `public inline int `[`exit_code`](#classmetal_1_1debug_1_1process_1a160126cd979f378ccd30f76f7ae200e5)`()` 
-
-#### `public inline void `[`set_log`](#classmetal_1_1debug_1_1process_1a94fd892188fee13ae1f81bc528d32b6c)`(const std::string & name)` 
-
-#### `public inline void `[`set_timeout`](#classmetal_1_1debug_1_1process_1af2410cefbd812543a8ad09eb2aa0f7f7)`(int value)` 
-
-#### `public inline void `[`add_break_point`](#classmetal_1_1debug_1_1process_1ab56cc8fe7395a0dbc3e5f41cb56053fa)`(std::unique_ptr< `[`break_point`](#classmetal_1_1debug_1_1break__point)` > && ptr)` 
-
-#### `public inline void `[`add_break_points`](#classmetal_1_1debug_1_1process_1a4f42c9d8a7b28e9c9da794500924fc7e)`(std::vector< std::unique_ptr< `[`break_point`](#classmetal_1_1debug_1_1break__point)` >> && ptrs)` 
-
-#### `public virtual void `[`run`](#classmetal_1_1debug_1_1process_1ab461d556c803dc09fabfa547198531ca)`()` 
-
-#### `protected bool `[`_enable_debug`](#classmetal_1_1debug_1_1process_1aa1f2e416c32ea7373559c7c1a36993b2) 
-
-#### `protected int `[`_time_out`](#classmetal_1_1debug_1_1process_1ac3c4966147a9f81751bd35cd6797d03b) 
-
-#### `protected int `[`_exit_code`](#classmetal_1_1debug_1_1process_1a09475994e4e304ccf1b44a060bf1100e) 
-
-#### `protected std::ofstream `[`_log`](#classmetal_1_1debug_1_1process_1a68a343aab4b31d7eb01d1f5018f83718) 
-
-#### `protected boost::asio::io_service `[`_io_service`](#classmetal_1_1debug_1_1process_1a92529b74de0f942f4767e1ebdb89add4) 
-
-#### `protected boost::asio::deadline_timer `[`_timer`](#classmetal_1_1debug_1_1process_1a5283bdd8d93e308dfa5ba7a3799c706c) 
-
-#### `protected boost::process::async_pipe `[`_out`](#classmetal_1_1debug_1_1process_1a72692c05c445a1a2206c70465ee3708b) 
-
-#### `protected boost::process::async_pipe `[`_in`](#classmetal_1_1debug_1_1process_1aa14ddd6053acd8dcb5936defecc8db81) 
-
-#### `protected boost::process::async_pipe `[`_err`](#classmetal_1_1debug_1_1process_1aef094a5af3b6686a085e89c49a28f32b) 
-
-#### `protected boost::asio::streambuf `[`_err_buf`](#classmetal_1_1debug_1_1process_1a03a87fc8f3b1cf12716126fe574c9bb6) 
-
-#### `protected boost::asio::streambuf `[`_out_buf`](#classmetal_1_1debug_1_1process_1a13550e92d54c341146e6befafcc8cb66) 
-
-#### `protected boost::process::child `[`_child`](#classmetal_1_1debug_1_1process_1a43ee2b13504e27897107eb6f2d276fcb) 
-
-#### `protected std::string `[`_remote`](#classmetal_1_1debug_1_1process_1af7d5a00f1e1f376d0dc7b1d2ede1def7) 
-
-#### `protected std::string `[`_program`](#classmetal_1_1debug_1_1process_1a49f58dd743ed2c6877e921660de6a37b) 
-
-#### `protected std::vector< std::string > `[`_init_scripts`](#classmetal_1_1debug_1_1process_1a41d3e7e553e3c99651b2e11021d7738b) 
-
-#### `protected int `[`_pid`](#classmetal_1_1debug_1_1process_1a4ec9469ceb399fa5c083f5328344517b) 
-
-#### `protected std::vector< std::uint64_t > `[`_thread_id`](#classmetal_1_1debug_1_1process_1a8dc2b5ac4ade44c800cc8adffb5a7611) 
-
-#### `protected std::vector< std::string > `[`_args`](#classmetal_1_1debug_1_1process_1abd663d14c675ed2f1e5e320700a58d32) 
-
-#### `protected std::vector< std::unique_ptr< `[`break_point`](#classmetal_1_1debug_1_1break__point)` > > `[`_break_points`](#classmetal_1_1debug_1_1process_1ab72a2dbcb4bd581a09686674cd3d41e8) 
-
-#### `protected bool `[`_exited`](#classmetal_1_1debug_1_1process_1a3377b9944fcf5a8bdd7637814ba48d6b) 
-
-#### `protected void `[`_set_timer`](#classmetal_1_1debug_1_1process_1aa34b768100e550f388bdbf62f7e50eeb)`()` 
-
-#### `protected inline virtual void `[`_terminate`](#classmetal_1_1debug_1_1process_1a520f7ccbd3100c385b94c8e664f95152)`()` 
-
-#### `protected void `[`_run_impl`](#classmetal_1_1debug_1_1process_1a00b9d4d97d45fa46b3e106e652593aa7)`(boost::asio::yield_context & yield)` 
 
 # struct `metal::debug::address_info` 
 
