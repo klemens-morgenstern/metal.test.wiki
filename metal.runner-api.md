@@ -24,7 +24,7 @@ This function can be used to add program options for the plugin.
 
  Members                        | Descriptions                                
 --------------------------------|---------------------------------------------
-`class `[`metal::debug::break_point`](#class_metaldebugbreakpoint) | This class is used to implement a [break_point](#classmetal_1_1debug_1_1break__point), i.e. is inherited by an implementation.
+`class `[`metal::debug::break_point`](#class-metaldebugbreak_point) | This class is used to implement a [break_point](#classmetal_1_1debug_1_1break__point), i.e. is inherited by an implementation.
 `class `[`metal::debug::interpreter`](#class_metaldebuginterpreter) | 
 `class `[`metal::debug::process`](#class_metaldebugprocess) | 
 `struct `[`metal::debug::address_info`](#class_metaldebugaddress_info	) | Information about a certain address in the program, i.e in source code.
