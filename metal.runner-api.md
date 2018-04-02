@@ -44,7 +44,7 @@ This class is used to implement a [break_point](#classmetal_1_1debug_1_1break__p
 
  Members                        | Descriptions                                
 --------------------------------|---------------------------------------------
-`const std::string & `[`identifier`](#const-stdstring-identifier-const)`() const` | Returns the identifier string, either the functions name or the location.
+`const std::string & `[`identifier`](#const-stdstring--identifier-const)`() const` | Returns the identifier string, either the functions name or the location.
 `const boost::optional< std::string > & `[`condition`](#const-boostoptional-stdstring--condition)`()` | Return the condition of the breakpoint.
 [`break_point`](#break_pointconst-stdstring--func_name)`(const std::string & func_name)` | Construct the breakpoint from a function identifier. The function signature can either be the pure name of the function, which will yield several breakpoints or you can be an explicit overload.
 [`break_point`](#break_pointconst-stdstring--file_namestdsize_t-line)`(const std::string & file_name,std::size_t line)` | Construct a breakpoint from a location in source-code.
@@ -61,7 +61,7 @@ This class is used to implement a [break_point](#classmetal_1_1debug_1_1break__p
 
 Returns the identifier string, either the functions name or the location.
 
-#### `const boost::optional< std::string > & `[`condition`](#classmetal_1_1debug_1_1break__point_1ad63038af13d20ca1e2a7cfa135975b5c)`()` 
+#### `const boost::optional< std::string > & condition()` 
 
 Return the condition of the breakpoint.
 
@@ -94,7 +94,7 @@ This function will be called when the breakpoint is reached.
 
 * `line` The line in the file.
 
-#### `virtual void `[`set_at`](#classmetal_1_1debug_1_1break__point_1aea9e13e3dc4ff7ee6b3ec383d9826b07)`(std::uint64_t addr,const std::string & file,int line)` 
+#### `virtual void set_at(std::uint64_t addr,const std::string & file,int line)` 
 
 This function is called when the breakpoint is set once. It is meant to be overridden, this functions is empty.
 
@@ -105,7 +105,7 @@ This function is called when the breakpoint is set once. It is meant to be overr
 
 * `line` The line of the breakpoint in the file.
 
-#### `virtual void `[`set_multiple`](#classmetal_1_1debug_1_1break__point_1ada668eef29df657f149dc56ead3688bd)`(std::uint64_t addr,std::string & name,int cnt)` 
+#### `virtual void set_multiple(std::uint64_t addr,std::string & name,int cnt)` 
 
 This function is called when the breakpoint is set multiple times. It is meant to be overridden, this functions is empty.
 
@@ -137,14 +137,8 @@ Destructor.
 
  Members                        | Descriptions                                
 --------------------------------|---------------------------------------------
-[`interpreter`](#classmetal_1_1debug_1_1interpreter_1a204004507d682cd6ece67d4d48a53608)`() = default` | 
-`virtual  `[`~interpreter`](#classmetal_1_1debug_1_1interpreter_1ac32c906f673711d7a19e9d79e64daaf5)`() = default` | 
-
-## Members
-
-#### [`interpreter`](#classmetal_1_1debug_1_1interpreter_1a204004507d682cd6ece67d4d48a53608)`() = default` 
-
-#### `virtual  `[`~interpreter`](#classmetal_1_1debug_1_1interpreter_1ac32c906f673711d7a19e9d79e64daaf5)`() = default` 
+interpreter() = default` | 
+`virtual  ~interpreter() = default` | 
 
 # class `metal::debug::process` 
 
