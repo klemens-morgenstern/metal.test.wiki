@@ -2,8 +2,8 @@
 
  Members                        | Descriptions                                
 --------------------------------|---------------------------------------------
-`void `[`metal_dbg_setup_bps`](#plugin_8hpp_1adc698561e0438e28e5277b0cc0f8e306)`(std::vector< std::unique_ptr< `[`metal::debug::break_point`](#classmetal_1_1debug_1_1break__point)` >> & bps)`            | This function is the central function needed to provide a break-point plugin.
-`void `[`metal_dbg_setup_options`](#plugin_8hpp_1ae47976fd584ac686d96c7ced51a60954)`(boost::program_options::options_description & po)`            | This function can be used to add program options for the plugin.
+`void `[`metal_dbg_setup_bps`](#plugin_8hpp_1adc698561e0438e28e5277b0cc0f8e306)<br>        `(std::vector<std::unique_ptr<`[`metal::debug::break_point`](#classmetal_1_1debug_1_1break__point)` >> & bps)`            | This function is the central function needed to provide a break-point plugin.
+`void `[`metal_dbg_setup_options`](#plugin_8hpp_1ae47976fd584ac686d96c7ced51a60954)`<br>(boost::program_options::options_description & po)`            | This function can be used to add program options for the plugin.
 `namespace `[`metal::debug`](#namespacemetal_1_1debug) | 
 `namespace `[`metal::gdb`](#namespacemetal_1_1gdb) | 
 `namespace `[`metal::gdb::mi2`](#namespacemetal_1_1gdb_1_1mi2) | 
@@ -29,7 +29,7 @@ This function can be used to add program options for the plugin.
 `class `[`metal::debug::interpreter`](#classmetal_1_1debug_1_1interpreter) | 
 `class `[`metal::debug::interpreter_impl`](#classmetal_1_1debug_1_1interpreter__impl) | 
 `class `[`metal::debug::process`](#classmetal_1_1debug_1_1process) | 
-`struct `[`metal::debug::address_info`](#structmetal_1_1debug_1_1address__info) | �nformation about a certain address in the program, i.e in source code.
+`struct `[`metal::debug::address_info`](#structmetal_1_1debug_1_1address__info) | Information about a certain address in the program, i.e in source code.
 `struct `[`metal::debug::arg`](#structmetal_1_1debug_1_1arg) | This type represents an argument passed to a function. It inherits var and adds the parameter identifier.
 `struct `[`metal::debug::backtrace_elem`](#structmetal_1_1debug_1_1backtrace__elem) | This class represents an entry in the backtrace.
 `struct `[`metal::debug::cstring_t`](#structmetal_1_1debug_1_1cstring__t) | This function represents a null-terminated string in gdb. Gdb can add a display for a c-string if a char* is passed to a function.
@@ -176,7 +176,7 @@ Destructor.
 
 # struct `metal::debug::address_info` 
 
-�nformation about a certain address in the program, i.e in source code.
+Information about a certain address in the program, i.e in source code.
 
 ## Summary
 
@@ -992,12 +992,12 @@ class metal::gdb::mi2::interpreter
 `boost::signals2::signal< void(const std::string &)> & `[`stream_log_sig`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1a94a5d8012065314044cf580a9d3936ea)`()` | 
 `async_result `[`wait_for_stop`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1aa4939a7b3eb2933e167e38b99d0d1309)`()` | 
 `std::string `[`read_header`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1ad05d167a7fffdc24bf0f17bc5d0e6286)`()` | 
-`void `[`break_after`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1aa6c720f61e060f2049197e04c9500534)`(int number,int count)` | The breakpoint number number is not in effect until it has been hit count times. To see how this is reflected in the output of the �-break-list� command, see the description of the �-break-list� command below.
+`void `[`break_after`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1aa6c720f61e060f2049197e04c9500534)`(int number,int count)` | The breakpoint number number is not in effect until it has been hit count times. To see how this is reflected in the output of the `-break-list` command, see the description of the `-break-list` command below.
 `void `[`break_commands`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1a4f4ad01b6da5a676a653c702d4f25a97)`(int number,const std::vector< std::string > & commands)` | Specifies the CLI commands that should be executed when breakpoint number is hit. The parameters command1 to commandN are the commands. If no command is specified, any previously-set commands are cleared. See Break Commands. Typical use of this functionality is tracing a program, that is, printing of values of some variables whenever breakpoint is hit and then continuing.
-`void `[`break_condition`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1ae4615fe557cf84f266fbf3ac38a46386)`(int number,const std::string & condition)` | Breakpoint number will stop the program only if the condition in expr is true. The condition becomes part of the �-break-list� output (see the description of the �-break-list� command below).
+`void `[`break_condition`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1ae4615fe557cf84f266fbf3ac38a46386)`(int number,const std::string & condition)` | Breakpoint number will stop the program only if the condition in expr is true. The condition becomes part of the `-break-list` output (see the description of the `-break-list` command below).
 `void `[`break_delete`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1a1195f29e2be669a465c5353d79f0b3e7)`(int number)` | Delete the breakpoint(s) whose number(s) are specified in the argument list. This is obviously reflected in the breakpoint list.
 `void `[`break_delete`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1ac3e8b3e2a5013cee0071ed8cae5803e9)`(const std::vector< int > & numbers)` | This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.
-`void `[`break_disable`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1ad213ce0450d9626ccba23042721956aa)`(int number)` | Disable the named breakpoint(s). The field �enabled� in the break list is now set to �n� for the named breakpoint(s).
+`void `[`break_disable`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1ad213ce0450d9626ccba23042721956aa)`(int number)` | Disable the named breakpoint(s). The field `enabled` in the break list is now set to `n` for the named breakpoint(s).
 `void `[`break_disable`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1aa2eeb18b0472bb851a96ccbc28e3967b)`(const std::vector< int > & numbers)` | This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.
 `void `[`break_enable`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1af89a679a00d69984afaa976e34746daa)`(int number)` | Enable (previously disabled) breakpoint(s).
 `void `[`break_enable`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1a752b6577750d83fc42460b3c038733dd)`(const std::vector< int > & numbers)` | This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.
@@ -1130,7 +1130,7 @@ class metal::gdb::mi2::interpreter
 `std::string `[`gdb_version`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1acd6e38c3b5c1914919be3c438ed073ae)`()` | 
 `std::vector< groups > `[`list_thread_groups`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1aa91a3e973d9bc66a3c25fad189717bb5)`(bool available,boost::optional< int > recurse,std::vector< int > groups)` | Lists thread groups (see [Thread groups](https://sourceware.org/gdb/onlinedocs/gdb/Thread-groups.html#Thread-groups). When a single thread group is passed as the argument, lists the children of that group. When several thread group are passed, lists information about those thread groups. Without any parameters, lists information about all top-level thread groups.
 `std::vector< std::vector< std::string > > `[`info_os`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1a4f133767a390f14766d35c5d65ffc737)`(const boost::optional< std::string > & type)` | If no argument is supplied, the command returns a table of available operating-system-specific information types. If one of these types is supplied as an argument type, then the command returns a table of data of that type. The types of information available depend on the target operating system. 
-`std::string `[`add_inferior`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1a83feb8e0a2fe5f8c3a556e4509206a60)`()` | Creates a new inferior (see [Inferiors and Programs](https://sourceware.org/gdb/onlinedocs/gdb/Inferiors-and-Programs.html#Inferiors-and-Programs)). The created inferior is not associated with any executable. Such association may be established with the �-file-exec-and-symbols� command (see [GDB/MI File Commands](https://sourceware.org/gdb/onlinedocs/gdb/GDB_002fMI-File-Commands.html#GDB_002fMI-File-Commands)). The command response has a single field, �inferior�, whose value is the identifier of the thread group corresponding to the new inferior. 
+`std::string `[`add_inferior`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1a83feb8e0a2fe5f8c3a556e4509206a60)`()` | Creates a new inferior (see [Inferiors and Programs](https://sourceware.org/gdb/onlinedocs/gdb/Inferiors-and-Programs.html#Inferiors-and-Programs)). The created inferior is not associated with any executable. Such association may be established with the `-file-exec-and-symbols` command (see [GDB/MI File Commands](https://sourceware.org/gdb/onlinedocs/gdb/GDB_002fMI-File-Commands.html#GDB_002fMI-File-Commands)). The command response has a single field, `inferior`, whose value is the identifier of the thread group corresponding to the new inferior. 
 `void `[`interpreter_exec`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1a20e2e7c2ad24295045b14d0c63bfd09a)`(const std::string & interpreter,const std::string & command)` | Execute the specified command in the given interpreter.
 `void `[`inferior_tty_set`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1af41021914b526d14fe754b393dad108a)`(const std::string & terminal)` | Set terminal for future runs of the program being debugged.
 `std::string `[`inferior_tty_show`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1a96e61d8006caa7c1f12182db612f8e34)`()` | Show terminal for future runs of program being debugged.
@@ -1152,7 +1152,7 @@ class metal::gdb::mi2::interpreter
 
 #### `void `[`break_after`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1aa6c720f61e060f2049197e04c9500534)`(int number,int count)` 
 
-The breakpoint number number is not in effect until it has been hit count times. To see how this is reflected in the output of the �-break-list� command, see the description of the �-break-list� command below.
+The breakpoint number number is not in effect until it has been hit count times. To see how this is reflected in the output of the `-break-list` command, see the description of the `-break-list` command below.
 
 #### `void `[`break_commands`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1a4f4ad01b6da5a676a653c702d4f25a97)`(int number,const std::vector< std::string > & commands)` 
 
@@ -1160,7 +1160,7 @@ Specifies the CLI commands that should be executed when breakpoint number is hit
 
 #### `void `[`break_condition`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1ae4615fe557cf84f266fbf3ac38a46386)`(int number,const std::string & condition)` 
 
-Breakpoint number will stop the program only if the condition in expr is true. The condition becomes part of the �-break-list� output (see the description of the �-break-list� command below).
+Breakpoint number will stop the program only if the condition in expr is true. The condition becomes part of the `-break-list` output (see the description of the `-break-list` command below).
 
 #### `void `[`break_delete`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1a1195f29e2be669a465c5353d79f0b3e7)`(int number)` 
 
@@ -1172,7 +1172,7 @@ This is an overloaded member function, provided for convenience. It differs from
 
 #### `void `[`break_disable`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1ad213ce0450d9626ccba23042721956aa)`(int number)` 
 
-Disable the named breakpoint(s). The field �enabled� in the break list is now set to �n� for the named breakpoint(s).
+Disable the named breakpoint(s). The field `enabled` in the break list is now set to `n` for the named breakpoint(s).
 
 #### `void `[`break_disable`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1aa2eeb18b0472bb851a96ccbc28e3967b)`(const std::vector< int > & numbers)` 
 
@@ -1444,17 +1444,17 @@ This is an overloaded member function, provided for convenience. It differs from
 
 Lists thread groups (see [Thread groups](https://sourceware.org/gdb/onlinedocs/gdb/Thread-groups.html#Thread-groups). When a single thread group is passed as the argument, lists the children of that group. When several thread group are passed, lists information about those thread groups. Without any parameters, lists information about all top-level thread groups.
 
-Normally, thread groups that are being debugged are reported. With the �available� option, gdb reports thread groups available on the target.
+Normally, thread groups that are being debugged are reported. With the `available` option, gdb reports thread groups available on the target.
 
-The output of this command may have either a �threads� result or a �groups� result. The �thread� result has a list of tuples as value, with each tuple describing a thread (see [GDB/MI Thread Information](https://sourceware.org/gdb/onlinedocs/gdb/GDB_002fMI-Thread-Information.html#GDB_002fMI-Thread-Information)). The �groups� result has a list of tuples as value, each tuple describing a thread group. If top-level groups are requested (that is, no parameter is passed), or when several groups are passed, the output always has a �groups� result. The format of the �group� result is described below.
+The output of this command may have either a `threads` result or a `groups` result. The `thread` result has a list of tuples as value, with each tuple describing a thread (see [GDB/MI Thread Information](https://sourceware.org/gdb/onlinedocs/gdb/GDB_002fMI-Thread-Information.html#GDB_002fMI-Thread-Information)). The `groups` result has a list of tuples as value, each tuple describing a thread group. If top-level groups are requested (that is, no parameter is passed), or when several groups are passed, the output always has a `groups` result. The format of the `group` result is described below.
 
-To reduce the number of roundtrips it's possible to list thread groups together with their children, by passing the �recurse� option and the recursion depth. Presently, only recursion depth of 1 is permitted. If this option is present, then every reported thread group will also include its children, either as �group� or �threads� field.
+To reduce the number of roundtrips it's possible to list thread groups together with their children, by passing the `recurse` option and the recursion depth. Presently, only recursion depth of 1 is permitted. If this option is present, then every reported thread group will also include its children, either as `group` or `threads` field.
 
 In general, any combination of option and parameters is permitted, with the following caveats:
 
-* When a single thread group is passed, the output will typically be the �threads� result. Because threads may not contain anything, the �recurse� option will be ignored.
+* When a single thread group is passed, the output will typically be the `threads` result. Because threads may not contain anything, the `recurse` option will be ignored.
 
-* When the �available� option is passed, limited information may be available. In particular, the list of threads of a process might be inaccessible. Further, specifying specific thread groups might not give any performance advantage over listing all thread groups. The frontend should assume that �-list-thread-groups available� is always an expensive operation and cache the results.
+* When the `available` option is passed, limited information may be available. In particular, the list of threads of a process might be inaccessible. Further, specifying specific thread groups might not give any performance advantage over listing all thread groups. The frontend should assume that `-list-thread-groups available` is always an expensive operation and cache the results.
 
 #### `std::vector< std::vector< std::string > > `[`info_os`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1a4f133767a390f14766d35c5d65ffc737)`(const boost::optional< std::string > & type)` 
 
@@ -1467,7 +1467,7 @@ A table, in which the first row is the
 
 #### `std::string `[`add_inferior`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1a83feb8e0a2fe5f8c3a556e4509206a60)`()` 
 
-Creates a new inferior (see [Inferiors and Programs](https://sourceware.org/gdb/onlinedocs/gdb/Inferiors-and-Programs.html#Inferiors-and-Programs)). The created inferior is not associated with any executable. Such association may be established with the �-file-exec-and-symbols� command (see [GDB/MI File Commands](https://sourceware.org/gdb/onlinedocs/gdb/GDB_002fMI-File-Commands.html#GDB_002fMI-File-Commands)). The command response has a single field, �inferior�, whose value is the identifier of the thread group corresponding to the new inferior. 
+Creates a new inferior (see [Inferiors and Programs](https://sourceware.org/gdb/onlinedocs/gdb/Inferiors-and-Programs.html#Inferiors-and-Programs)). The created inferior is not associated with any executable. Such association may be established with the `-file-exec-and-symbols` command (see [GDB/MI File Commands](https://sourceware.org/gdb/onlinedocs/gdb/GDB_002fMI-File-Commands.html#GDB_002fMI-File-Commands)). The command response has a single field, `inferior`, whose value is the identifier of the thread group corresponding to the new inferior. 
 #### Returns
 
 #### `void `[`interpreter_exec`](#classmetal_1_1gdb_1_1mi2_1_1interpreter_1a20e2e7c2ad24295045b14d0c63bfd09a)`(const std::string & interpreter,const std::string & command)` 
@@ -2676,9 +2676,9 @@ Each stream record begins with a unique prefix character which identifies its st
 
 consoleThe console output stream contains text that should be displayed in the CLI console window. It contains the textual responses to CLI commands.
 
-targetThe target output stream contains any textual output from the running target. This is only present when GDB�s event loop is truly asynchronous, which is currently only the case for remote targets.
+targetThe target output stream contains any textual output from the running target. This is only present when GDB`s event loop is truly asynchronous, which is currently only the case for remote targets.
 
-logThe log stream contains debugging messages being produced by GDB�s internals.
+logThe log stream contains debugging messages being produced by GDB`s internals.
 
 ## Summary
 
