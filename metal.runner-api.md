@@ -10,11 +10,11 @@
 
 ## Members
 
-#### `void `[`metal_dbg_setup_bps`](#plugin_8hpp_1adc698561e0438e28e5277b0cc0f8e306)`(std::vector< std::unique_ptr< `[`metal::debug::break_point`](#classmetal_1_1debug_1_1break__point)` >> & bps)` 
+#### `void  metal_dbg_setup_bps(std::vector<std::unique_ptr<`[`metal::debug::break_point`](#class_metaldebugbreakpoint)` >> & bps)` 
 
 This function is the central function needed to provide a break-point plugin.
 
-#### `void `[`metal_dbg_setup_options`](#plugin_8hpp_1ae47976fd584ac686d96c7ced51a60954)`(boost::program_options::options_description & po)` 
+#### `void  metal_dbg_setup_options(boost::program_options::options_description & po)` 
 
 This function can be used to add program options for the plugin.
 
@@ -44,20 +44,20 @@ This class is used to implement a [break_point](#classmetal_1_1debug_1_1break__p
 
  Members                        | Descriptions                                
 --------------------------------|---------------------------------------------
-`const std::string & `[`identifier`](#classmetal_1_1debug_1_1break__point_1a38643587f95d942d88986d17c4e8586f)`() const` | Returns the identifier string, either the functions name or the location.
-`const boost::optional< std::string > & `[`condition`](#classmetal_1_1debug_1_1break__point_1ad63038af13d20ca1e2a7cfa135975b5c)`()` | Return the condition of the breakpoint.
-[`break_point`](#classmetal_1_1debug_1_1break__point_1a65b6e02164b3b8deefc4a86af18164cd)`(const std::string & func_name)` | Construct the breakpoint from a function identifier. The function signature can either be the pure name of the function, which will yield several breakpoints or you can be an explicit overload.
-[`break_point`](#classmetal_1_1debug_1_1break__point_1a890f2fbad56923725f2f616404c1c46b)`(const std::string & file_name,std::size_t line)` | Construct a breakpoint from a location in source-code.
-`void `[`invoke`](#classmetal_1_1debug_1_1break__point_1a67114a7143d541010457d27c05be51a3)`(`[`frame`](#structmetal_1_1debug_1_1frame)` & fr,const std::string & file,int line)` | This function will be called when the breakpoint is reached.
-`virtual void `[`set_at`](#classmetal_1_1debug_1_1break__point_1aea9e13e3dc4ff7ee6b3ec383d9826b07)`(std::uint64_t addr,const std::string & file,int line)` | This function is called when the breakpoint is set once. It is meant to be overridden, this functions is empty.
-`virtual void `[`set_multiple`](#classmetal_1_1debug_1_1break__point_1ada668eef29df657f149dc56ead3688bd)`(std::uint64_t addr,std::string & name,int cnt)` | This function is called when the breakpoint is set multiple times. It is meant to be overridden, this functions is empty.
-`virtual void `[`set_not_found`](#classmetal_1_1debug_1_1break__point_1a5d5ce162f502a14549cbd763c146d38c)`()` | This function is called when the breakpoint target could not be found. It is meant to be overridden, this functions is empty.
-`void `[`set_condition`](#classmetal_1_1debug_1_1break__point_1a7a21e24083efe92da855eeca6de79aa0)`(const std::string & condition)` | Add a condition for this breakpoint.
-`virtual  `[`~break_point`](#classmetal_1_1debug_1_1break__point_1a16200db0dfcae47a5be985081bd0c558)`() = default` | Destructor.
+`const std::string & `[`identifier`](#const-stdstring-identifier-const)`() const` | Returns the identifier string, either the functions name or the location.
+`const boost::optional< std::string > & `[`condition`](#const-boostoptional-stdstring--condition)`()` | Return the condition of the breakpoint.
+[`break_point`](#break_pointconst-stdstring--func_name)`(const std::string & func_name)` | Construct the breakpoint from a function identifier. The function signature can either be the pure name of the function, which will yield several breakpoints or you can be an explicit overload.
+[`break_point`](#break_pointconst-stdstring--file_namestdsize_t-line)`(const std::string & file_name,std::size_t line)` | Construct a breakpoint from a location in source-code.
+`void `[`invoke`](#voidinvokeframe-frconst-stdstring--fileint-line )`(`[`frame`](#structmetal_1_1debug_1_1frame)` & fr,const std::string & file,int line)` | This function will be called when the breakpoint is reached.
+`virtual void `[`set_at`](virtual-voidset_atstduint64_t-addrconst-stdstring--fileint-line)`(std::uint64_t addr,const std::string & file,int line)` | This function is called when the breakpoint is set once. It is meant to be overridden, this functions is empty.
+`virtual void `[`set_multiple`](#virtual-voidset_multiplestduint64_t-addrstdstring--nameint-cnt)`(std::uint64_t addr,std::string & name,int cnt)` | This function is called when the breakpoint is set multiple times. It is meant to be overridden, this functions is empty.
+`virtual void `[`set_not_found`](#virtual-voidset_not_found)`()` | This function is called when the breakpoint target could not be found. It is meant to be overridden, this functions is empty.
+`void `[`set_condition`](#voidset_conditionconst-stdstring--condition)`(const std::string & condition)` | Add a condition for this breakpoint.
+`virtual  `[`~break_point`](#virtualbreak_point--default)`() = default` | Destructor.
 
 ## Members
 
-#### `const std::string & `[`identifier`](#classmetal_1_1debug_1_1break__point_1a38643587f95d942d88986d17c4e8586f)`() const` 
+#### `const std::string & identifier() const` 
 
 Returns the identifier string, either the functions name or the location.
 
@@ -65,7 +65,7 @@ Returns the identifier string, either the functions name or the location.
 
 Return the condition of the breakpoint.
 
-#### [`break_point`](#classmetal_1_1debug_1_1break__point_1a65b6e02164b3b8deefc4a86af18164cd)`(const std::string & func_name)` 
+#### `break_point(const std::string & func_name)` 
 
 Construct the breakpoint from a function identifier. The function signature can either be the pure name of the function, which will yield several breakpoints or you can be an explicit overload.
 
@@ -74,7 +74,7 @@ If you want to define the overload, the full type names must be used, not the al
 #### Parameters
 * `func_name` The Identifier.
 
-#### [`break_point`](#classmetal_1_1debug_1_1break__point_1a890f2fbad56923725f2f616404c1c46b)`(const std::string & file_name,std::size_t line)` 
+#### `break_point(const std::string & file_name,std::size_t line)` 
 
 Construct a breakpoint from a location in source-code.
 
@@ -83,7 +83,7 @@ Construct a breakpoint from a location in source-code.
 
 * `line` The line of the breakpoint in the source file
 
-#### `void `[`invoke`](#classmetal_1_1debug_1_1break__point_1a67114a7143d541010457d27c05be51a3)`(`[`frame`](#structmetal_1_1debug_1_1frame)` & fr,const std::string & file,int line)` 
+#### `void invoke(`[`frame`](#struct-metaldebugframe)` & fr, const std::string & file,int line)` 
 
 This function will be called when the breakpoint is reached.
 
@@ -116,18 +116,18 @@ This function is called when the breakpoint is set multiple times. It is meant t
 
 * `cnt` Number of breakpoints set.
 
-#### `virtual void `[`set_not_found`](#classmetal_1_1debug_1_1break__point_1a5d5ce162f502a14549cbd763c146d38c)`()` 
+#### `virtual void set_not_found()` 
 
 This function is called when the breakpoint target could not be found. It is meant to be overridden, this functions is empty.
 
-#### `void `[`set_condition`](#classmetal_1_1debug_1_1break__point_1a7a21e24083efe92da855eeca6de79aa0)`(const std::string & condition)` 
+#### `void set_condition(const std::string & condition)` 
 
 Add a condition for this breakpoint.
 
 #### Parameters
 * `condition` A code snippet for the breakpoint condition.
 
-#### `virtual  `[`~break_point`](#classmetal_1_1debug_1_1break__point_1a16200db0dfcae47a5be985081bd0c558)`() = default` 
+#### `virtual  ~break_point() = default` 
 
 Destructor.
 
