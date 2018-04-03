@@ -26,15 +26,15 @@ This function can be used to add program options for the plugin.
 `class `[`metal::debug::break_point`](#class-metaldebugbreak_point) | This class is used to implement a [break_point](#classmetal_1_1debug_1_1break__point), i.e. is inherited by an implementation.
 `class `[`metal::debug::interpreter`](#class_metaldebuginterpreter) | 
 `class `[`metal::debug::process`](#class_metaldebugprocess) | 
-`struct `[`metal::debug::address_info`](#class_metaldebugaddress_info) | Information about a certain address in the program, i.e in source code.
-`struct `[`metal::debug::arg`](#class_metaldebugarg) | This type represents an argument passed to a function. It inherits var and adds the parameter identifier.
-`struct `[`metal::debug::backtrace_elem`](#class_metaldebugbacktrace_elem) | This class represents an entry in the backtrace.
-`struct `[`metal::debug::cstring_t`](#class_metaldebugcstring_t) | This function represents a null-terminated string in gdb. Gdb can add a display for a c-string if a char* is passed to a function.
-`struct `[`metal::debug::frame`](#class_metaldebugframe) | This class represents a stackframe. A stackframe let's you examine the stack in gdb. A reference to the frame will be passed to the break-point implementation on invocation.
-`struct `[`metal::debug::interpreter_error`](#class_metaldebuginterpreter_error) | 
-`struct `[`metal::debug::location`](#class_metaldebuglocation) | Simple structure representing a location in code.
-`struct `[`metal::debug::var`](#class_metaldebugvar) | This type represents a variable in gdb, as given by [frame::print](#structmetal_1_1debug_1_1frame_1a07ac0bfc96b351fe94b484e3505ef08a) or [frame::call](#structmetal_1_1debug_1_1frame_1a75f34e66f5c9e3eb2979afe27fee0915).
-class_metaldebug
+`struct `[`metal::debug::address_info`](#struct-metaldebugaddress_info) | Information about a certain address in the program, i.e in source code.
+`struct `[`metal::debug::arg`](#struct-metaldebugarg) | This type represents an argument passed to a function. It inherits var and adds the parameter identifier.
+`struct `[`metal::debug::backtrace_elem`](#struct-metaldebugbacktrace_elem) | This class represents an entry in the backtrace.
+`struct `[`metal::debug::cstring_t`](#struct-metaldebugcstring_t) | This function represents a null-terminated string in gdb. Gdb can add a display for a c-string if a char* is passed to a function.
+`struct `[`metal::debug::frame`](#struct-metaldebugframe) | This class represents a stackframe. A stackframe let's you examine the stack in gdb. A reference to the frame will be passed to the break-point implementation on invocation.
+`struct `[`metal::debug::interpreter_error`](#struct-metaldebuginterpreter_error) | 
+`struct `[`metal::debug::location`](#struct-metaldebuglocation) | Simple structure representing a location in code.
+`struct `[`metal::debug::var`](#struct-metaldebugvar) | This type represents a variable in gdb, as given by `frame::print` or `frame::call`.
+
 # class `metal::debug::break_point` 
 
 This class is used to implement a [break_point](#classmetal_1_1debug_1_1break__point), i.e. is inherited by an implementation.
