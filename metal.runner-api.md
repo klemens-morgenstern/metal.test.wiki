@@ -5,7 +5,6 @@
 `void `[`metal_dbg_setup_bps`](#voidmetal_dbg_setup_bpsstdvector-stdunique_ptrmetaldebugbreak_point--bps)<br>        `(std::vector<std::unique_ptr<`[`metal::debug::break_point`](#classmetal_1_1debug_1_1break__point)` >> & bps)`            | This function is the central function needed to provide a break-point plugin.
 `void `[`metal_dbg_setup_options`](#voidmetal_dbg_setup_optionsboostprogram_optionsoptions_description--po)`<br>(boost::program_options::options_description & po)`            | This function can be used to add program options for the plugin.
 `namespace `[`metal::debug`](#namespace-metaldebug) | 
-`namespace `[`metal::gdb`](#namespace-metalgdb) | 
 
 ## Members
 
@@ -449,34 +448,6 @@ The address of the target the value is a reference.
 
 The actually value
 
-#### ``[`cstring_t`](#struct-metaldebugcstring_t)[`cstring`](#) 
+#### [`cstring_t`](#struct-metaldebugcstring_t)`cstring`
 
 The value as cstring if available.
-
-# namespace `metal::gdb` 
-
-## Summary
-
- Members                        | Descriptions                                
---------------------------------|---------------------------------------------
-`class metal::gdb::process` | 
-
-# class `metal::gdb::process` 
-
-```
-class metal::gdb::process
-  : public metal::debug::process
-```  
-
-## Summary
-
- Members                        | Descriptions                                
---------------------------------|---------------------------------------------
-`void reset_timer()` | 
-`const std::map<int, `[`break_point`](#class-metaldebugbreak_point)` *> & break_point_map() const` | 
-`process(const boost::filesystem::path & gdb,const std::string & exe,const std::vector< std::string > & args)` | 
-`~process() = default` | 
-`void `run()` | 
-
-
- 
