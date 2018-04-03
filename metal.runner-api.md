@@ -441,7 +441,7 @@ This type represents a variable in gdb, as given by `frame::print` or `frame::ca
 --------------------------------|---------------------------------------------
 `boost::optional<std::uint64_t> ref` | 
 `std::string value` | The address of the target the value is a reference.
-`[`cstring_t`](#struct-metaldebugcstring_t) `cstring` | The value as cstring if available.
+[`cstring_t`](#struct-metaldebugcstring_t) `cstring` | The value as cstring if available.
 
 
 The address of the target the value is a reference.
