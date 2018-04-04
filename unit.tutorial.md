@@ -16,8 +16,8 @@ the errors and return a `value != 0` in the main, so the build-system sees an in
 
 `metal.unit` provides two test levels, `error` and `warning` expressed in the code as
 
- *`ASSERT`
- *`EXPECT`
+  * `ASSERT`
+  * `EXPECT`
 
 Both will be written into the console, but only errors will cause the test to fail, i.e. return a value != 0, that is.
 
