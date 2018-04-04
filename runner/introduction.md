@@ -1,0 +1,72 @@
+[section:introduction Introduction]
+
+The gdb-runner is a tool that automates the execution of gdb, utilizing plugins in order to implement breakpoints. 
+
+The main target for this tool is the usage on embedded systems without an operating system. We provide
+several libraries for testing and analyzation.
+
+*Automate testing on embedded Systems
+*Unintrusive monitoring and modifying
+*Extension facilities
+*Launch gdb-server in the same command
+
+[section:example Example]
+
+As an example[footnote The `^` is a linebreak in the command], we take a given arm elf with openocd through the dbg-runner, using our
+[link dbg-runner.plugins.exitcode exit-code] and [link dbg-runner.plugins.newlib newlib] plugins.
+
+
+[def metal-dbg-runner [link dbg-runner.invocation metal-dbg-runner]]
+[def --dbg [link dbg-runner.invocation.dbg --dbg]]
+[def --exe [link dbg-runner.invocation.exe --exe]]
+[def --lib [link dbg-runner.invocation.lib --lib]]
+[def --remote [link dbg-runner.invocation.remote --remote]]
+[def --other [link dbg-runner.invocation.other --other]]
+
+	
+[teletype]
+```
+metal-gdb-runner --gdb=arm-none-eabi-gdb --exe=arm-test.elf --lib metal-newlib-syscalls metal-exitcode ^
+    --remote localhost:3333 --init-script openocd --other "openocd -f interface/stlink-v2.cfg -f target/stm32f4x.cfg -c init"
+```
+
+
+Now let's consider your code uses our [link dbg-runner.plugins.newlib newlib syscall] code and the main
+function of `arm-test.elf` looks like this:
+
+[def std::ofstream [@http://en.cppreference.com/w/cpp/io/basic_ofstream std::ofstream]]
+[def std::endl [@http://en.cppreference.com/w/cpp/io/manip/endl std::endl]]
+[def std::cout [@http://en.cppreference.com/w/cpp/io/cout std::cout]]
+[def __fstream__ [@http://en.cppreference.com/w/cpp/header/fstream fstream]]
+[def __iostream__ [@http://en.cppreference.com/w/cpp/header/iostream iostream]]
+
+
+[c++]
+```
+#include <__fstream__>
+#include <__iostream__>
+
+int main(int argc, char * argv[])
+{
+    std::ofstream fs{"test-file.out"};
+    
+    fs << "my test string" << std::endl;
+    
+    std::cout << "Hello world!" << std::endl;    
+    
+    return 42;
+}
+```
+
+The command given above will work as if the program was executed on the host machine, i.e. it will create a file `test-file.out` which contains "my test string", 
+print out `"Hello world!"` to the console and will yield the exit code `42`. 
+[endsect]
+[section:howto How to read this documentation]
+
+If you want to use this tool, the sections [link dbg-runner.invocation Invocation] and [link dbg-runner.plugins Plugins]. The other sections are relevant
+for the development of custom plugins, which is explained in the [link dbg-runner.extension  Extension Manual]
+
+[note For support or feature requests, feel free to write us an [@mailto:info@metal-sc.de E-Mail]]
+
+[endsect]
+[endsect]
