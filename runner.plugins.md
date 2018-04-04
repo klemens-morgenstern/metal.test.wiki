@@ -19,8 +19,8 @@ The newlib syscalls plugin provides the same functionality as [link runner.faq#w
 but does not require you to interact with the debugger.
 
 Stubbing the syscalls allows the embedded program to interact with the console and the filesystem on the host system. Since it is stubbed at the lowest
-level functions like [@http://en.cppreference.com/w/cpp/io/c/printf printf or fprintf] and the C++ objects like [std::cout](http://en.cppreference.com/w/cpp/io/cout)
-or [std::fstream](http://en.cppreference.com/w/cpp/io/basic_fstream.
+level functions like [printf](http://en.cppreference.com/w/cpp/io/c/printf) and the C++ objects like [std::cout](http://en.cppreference.com/w/cpp/io/cout)
+or [std::fstream](http://en.cppreference.com/w/cpp/io/basic_fstream) will be usable without visible changes.
 
 [note If you don't use the I/O library in the code otherwise, it might incurr a too large increase in binary size. For this case you can develop custom plugins.]
 
