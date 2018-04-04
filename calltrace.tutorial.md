@@ -82,7 +82,7 @@ void test_func()
 
 ## `Uml`
 
-![uml](images/ct.svg)
+![uml](images/ct.png)
 
 For the given example the calltrace will only check the calls made directly from `foo` and `bar`. But, since it might be desireable to trace those as well
 several calltrace can be used at once.
@@ -156,7 +156,7 @@ void test_func_ext()
 ## `Uml`
 
 
-![uml](images/ct_ext.svg)
+![uml](images/ct_ext.png)
 
 **The default number is 16, but can be changed by defining `METAL_CALLTRACE_STACK_SIZE` with the appropriate number.**
 
@@ -355,7 +355,7 @@ void test_func()
 
 ## Uml
 
-![uml](images/ct_repeat.svg)
+![uml](images/ct_repeat.png)
 
 # Overloaded functions
 
