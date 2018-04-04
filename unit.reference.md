@@ -2,7 +2,7 @@
 
 This macro yields a logical `true` (might be `int`) if the last check was unsuccsessful.
 
-\par Example
+**Example**
 
 ```cpp
 std::string str = get_str();
@@ -19,7 +19,7 @@ if (METAL_ERROR())
 
 This macro yields a logical `true` (might be `int`) if the last check was succsessful.
 
-\par Example
+**Example**
 
 ```cpp
 const char * str = get_str();
@@ -40,7 +40,7 @@ if (METAL_STATUS())
 
 This macro yields a logical `true` (might be `int`) if an error occured anywhere up to this point.
      
-\par Example
+**Example**
  
 ```cpp
 METAL_CALL(&my_test_case, "my test case");
@@ -60,7 +60,7 @@ that all tests being executed will cause canceling of the current test case if i
 
 \note This may be used as a replacement if the test is executed in standalone mode. 
 
-\par Example
+**Example**
 
 ```cpp
 if (!METAL_IS_CRITICAL())
@@ -77,13 +77,13 @@ if (!METAL_IS_CRITICAL())
 
 This macro enters a test case, which is important for the handling critical tests.
 
-\param Function The function
-\param Message The name of the test case as a string
+ * Function The function
+ * Message The name of the test case as a string
 
 \note This function uses a pointer and is not a template, so it can be defined in another place and reduces the amount of
 needed breakpoints. Though not used yet, it is reserved for future use. This might however be discarded, to any functionobject can be passed.
 
-\par Example
+**Example**
 
 ```cpp
 
@@ -107,7 +107,7 @@ of the test as the return value.
 
 In hosted mode the return value may be manipulated, if the test runner needs to ignore the return value.
 
-\par Example:
+**Example**:
 
 ```cpp
 int main(int argc, char * argv[])
@@ -126,13 +126,13 @@ The `Chain` parameter is necessary, since the logic can be different. I.e. when 
 bitwise, all of the bits need to be equal, while when comparing to `not equal`, one difference is enough.
 Hence `equal` has `&&` as chain operator, while `not equal` uses `||`.
 
-\param Lhs Left hand side of the operation
-\param Rhs Right hand side of the operation
-\param Oper the actual operation
-\param Chain the connection of the bitwise steps.
+ * Lhs Left hand side of the operation
+ * Rhs Right hand side of the operation
+ * Oper the actual operation
+ * Chain the connection of the bitwise steps.
 \return A logical boolean value containing the result.
 
-\par Example
+**Example**
 
 ```cpp
 #define METAL_EQUAL_BITWISE(Lhs, Rhs)     METAL_BITWISE(Lhs, Rhs, ==, &&, __metal_oper_equal)
@@ -143,10 +143,10 @@ Hence `equal` has `&&` as chain operator, while `not equal` uses `||`.
 
 This macro provides a statis assertion, i.e. a test done without execution.
 
-\warning Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. 
+*Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. *
 
-\param Condition the condition to be asserted
-\param Message to be outputted.
+ * Condition the condition to be asserted
+ * Message to be outputted.
 
 ```cpp
 METAL_STATIC_ASSERT(42 > 0, "dummy test");
@@ -173,10 +173,10 @@ This macro puts in a checkpoint, so the output documents this.
 
 This macro provides a assertion with a custom error message. The plain \ref METAL_ASSERT will output the code given as the condition.
 
-\param Condition The condition to be checked.
-\param Message the custom message.
+ * Condition The condition to be checked.
+ * Message the custom message.
 
-\par Example
+**Example**
 
 ```cpp
 std::string str;
@@ -192,10 +192,10 @@ METAL_ASSERT_MESSAGE(str.empty(), "string empty");
 
 This macro provides a expectation with a custom error message. The plain #METAL_EXPECT will output the code given as the condition.
 
-\param Condition The condition to be checked.
-\param Message the custom message.
+ * Condition The condition to be checked.
+ * Message the custom message.
 
-\par Example
+**Example**
 
 ```cpp
 std::string str;
@@ -211,9 +211,9 @@ METAL_EXPECT_MESSAGE(str.empty(), "string empty");
 
 This macro provides a plain assertion.
 
-\param Condition The condition to be checked.
+ * Condition The condition to be checked.
 
-\par Example
+**Example**
 
 ```cpp
 std::string str = "some data";
@@ -227,9 +227,9 @@ METAL_ASSERT(str.empty());
 
 This macro provides a plain expectation.
 
-\param Condition The condition to be checked.
+ * Condition The condition to be checked.
 
-\par Example
+**Example**
 
 ```cpp
 std::string str = "some data";
@@ -244,10 +244,10 @@ METAL_EXPECT(str.empty(), "string empty");
 This macro provides an expectation based on a predicate. 
 It provides more detailed output than \bb_macro{METAL_ASSERT}.
 
-\param Function The condition to be checked.
-\param Args... The arguments for the predicate call.
+ * Function The condition to be checked.
+ * Args... The arguments for the predicate call.
 
-\par Example
+**Example**
 
 ```cpp
 auto predicate = [](int x, int y, int z) {return (x*y) < z;};
@@ -264,10 +264,10 @@ METAL_ASSERT_PREDICATE(predicate, 10, 2, 30);
 This macro provides an expectation based on a predicate. 
 It provides more detailed output than [METAL_EXPECT](METAL_EXPECT).
 
-\param Function The condition to be checked.
-\param Args... The arguments for the predicate call.
+ * Function The condition to be checked.
+ * Args... The arguments for the predicate call.
 
-\par Example
+**Example**
 
 ```cpp
 auto predicate = [](int x, int y, int z) {return (x*y) < z;};
@@ -282,12 +282,12 @@ METAL_EXPECT_PREDICATE(predicate, 10, 2, 30);
 
 A static test version of [METAL_ASSERT_PREDICATE](METAL_ASSERT_PREDICATE).
 
-\warning Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. 
+*Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. *
 
-\param Function The condition to be checked.
-\param Args... The arguments for the predicate call.
+ * Function The condition to be checked.
+ * Args... The arguments for the predicate call.
 
-\par Example
+**Example**
 
 ```cpp
 constexpr bool predicate(int x, int y, int z) {return (x*y) < z;}
@@ -304,10 +304,10 @@ METAL_STATIC_ASSERT_PREDICATE(predicate, x, y, z);
 This test asserts the equality of two values, through `operator==`.
 It provides output of the actual values when used in hosted mode.
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
-\par Example
+**Example**
 
 ```cpp
 METAL_ASSERT_EQUAL(15, 0xF);
@@ -329,10 +329,10 @@ METAL_ASSERT_EQUAL(15, 0xF);
 This test expects the equality of two values, through `operator==`.
 It provides output of the actual values when used in hosted mode.
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
-\par Example
+**Example**
 
 ```cpp
 METAL_EXPECT_EQUAL(15, 0xF);
@@ -358,12 +358,12 @@ This test will succeed if every bit in Lhs is equal to the bit in Rhs at the sam
 
 In hosted mode the output will also be done in binary notation. 
 
-\note The behaviour of shifting signed values is implementation defined.
+*The behaviour of shifting signed values is implementation defined. *
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
-\par Example
+**Example**
 
 ```cpp
 METAL_EXPECT_EQUAL_BITWISE(0b10, 2);
@@ -389,12 +389,12 @@ This test will succeed if every bit in Lhs is equal to the bit in Rhs at the sam
 
 In hosted mode the output will also be done in binary notation. 
 
-\note The behaviour of shifting signed values is implementation defined.
+*The behaviour of shifting signed values is implementation defined. *
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
-\par Example
+**Example**
 
 ```cpp
 METAL_ASSERT_EQUAL_BITWISE(0b10, 2);
@@ -416,12 +416,12 @@ METAL_ASSERT_EQUAL_BITWISE(0b10, 2);
 This test expects the equality of two values, through `operator==`.
 It provides output of the actual values when used in hosted mode.
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
-\warning Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. 
+*Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. *
  
-\par Example
+**Example**
 
 ```cpp
 METAL_STATIC_ASSERT_EQUAL(3, 0b11);
@@ -442,12 +442,12 @@ METAL_STATIC_ASSERT_EQUAL(3, 0b11);
 
 This macro provides a bitwise version of [METAL_STATIC_ASSERT_EQUAL](METAL_STATIC_ASSERT_EQUAL).
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
-\warning Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. 
+*Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. *
 
-\par Example
+**Example**
 
 ```cpp
 METAL_STATIC_ASSERT_EQUAL_BITWISE(3, 0b11);
@@ -469,10 +469,10 @@ METAL_STATIC_ASSERT_EQUAL_BITWISE(3, 0b11);
 This test asserts the equality of two values, through `operator==`.
 It provides output of the actual values when used in hosted mode.
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
-\par Example
+**Example**
 
 ```cpp
 METAL_ASSERT_NOT_EQUAL(15, 0xF);
@@ -494,10 +494,10 @@ METAL_ASSERT_NOT_EQUAL(15, 0xF);
 This test expects the equality of two values, through `operator!=`.
 It provides output of the actual values when used in hosted mode.
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
-\par Example
+**Example**
 
 ```cpp
 METAL_EXPECT_NOT_EQUAL(15, 0xF);
@@ -524,12 +524,12 @@ This test will succeed if any bit in Lhs is not equal to the bit in Rhs at the s
 
 In hosted mode the output will also be done in binary notation. 
 
-\note The behaviour of shifting signed values is implementation defined.
+*The behaviour of shifting signed values is implementation defined. *
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
-\par Example
+**Example**
 
 ```cpp
 METAL_EXPECT_NOT_EQUAL_BITWISE(0b10, 1);
@@ -555,12 +555,12 @@ This test will succeed if any bit in Lhs is not equal to the bit in Rhs at the s
 
 In hosted mode the output will also be done in binary notation. 
 
-\note The behaviour of shifting signed values is implementation defined.
+*The behaviour of shifting signed values is implementation defined. *
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
-\par Example
+**Example**
 
 ```cpp
 METAL_ASSERT_NOT_EQUAL_BITWISE(0b10, 1);
@@ -582,12 +582,12 @@ METAL_ASSERT_NOT_EQUAL_BITWISE(0b10, 1);
 This test expects the equality of two values, through `operator!=`.
 It provides output of the actual values when used in hosted mode.
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
-\warning Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. 
+*Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. *
  
-\par Example
+**Example**
 
 ```cpp
 METAL_STATIC_ASSERT_NOT_EQUAL(2, 0b11);
@@ -608,12 +608,12 @@ METAL_STATIC_ASSERT_NOT_EQUAL(2, 0b11);
 
 This macro provides a bitwise version of [METAL_STATIC_ASSERT_NOT_EQUAL](METAL_STATIC_ASSERT_NOT_EQUAL).
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
-\warning Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. 
+*Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. *
 
-\par Example
+**Example**
 
 ```cpp
 METAL_STATIC_ASSERT_NOT_EQUAL_BITWISE(0b10, 0b11);
@@ -634,11 +634,11 @@ METAL_STATIC_ASSERT_NOT_EQUAL_BITWISE(0b10, 0b11);
 
 This test expects Rhs to be within an absolute tolerance to Lhs, i.e. `Lhs = Rhs +/- Tolerance`.
 
-\param Lhs hand-side value to compare
-\param Rhs hand-side value to compare
-\param Tolerance The tolerated distance between Rhs and Lhs.
+ * Lhs hand-side value to compare
+ * Rhs hand-side value to compare
+ * Tolerance The tolerated distance between Rhs and Lhs.
 
-\par Example
+**Example**
 
 ```cpp
 METAL_EXPECT_CLOSE(1.0, 1.2, 0.2);
@@ -664,11 +664,11 @@ METAL_EXPECT_CLOSE(1.0, 1.2, 0.2);
 
 This test assert Rhs to be within an absolute tolerance to Lhs, i.e. `Lhs = Rhs +/- Tolerance`.
 
-\param Lhs hand-side value to compare
-\param Rhs hand-side value to compare
-\param Tolerance The tolerated distance between Rhs and Lhs.
+ * Lhs hand-side value to compare
+ * Rhs hand-side value to compare
+ * Tolerance The tolerated distance between Rhs and Lhs.
 
-\par Example
+**Example**
 
 ```cpp
 METAL_ASSERT_CLOSE(1.0, 1.2, 0.2);
@@ -694,13 +694,13 @@ METAL_ASSERT_CLOSE(1.0, 1.2, 0.2);
 
 This static test assert Rhs to be within an absolute tolerance to Lhs, i.e. `Lhs = Rhs +/- Tolerance`.
 
-\param Lhs hand-side value to compare
-\param Rhs hand-side value to compare
-\param Tolerance The tolerated distance between Rhs and Lhs.
+ * Lhs hand-side value to compare
+ * Rhs hand-side value to compare
+ * Tolerance The tolerated distance between Rhs and Lhs.
 
-\warning Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. 
+*Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. *
 
-\par Example
+**Example**
 
 ```cpp
 METAL_STATIC_ASSERT_CLOSE(1.0, 1.2, 0.2);
@@ -726,11 +726,11 @@ METAL_STATIC_ASSERT_CLOSE(1.0, 1.2, 0.2);
 
 This test expects Rhs to be within a relative tolerance to Lhs, i.e. `Lhs = Rhs +/- (Lhs * Tolerance)`.
 
-\param Lhs hand-side value to compare
-\param Rhs hand-side value to compare
-\param Tolerance The tolerated distance between Rhs and Lhs.
+ * Lhs hand-side value to compare
+ * Rhs hand-side value to compare
+ * Tolerance The tolerated distance between Rhs and Lhs.
 
-\par Example
+**Example**
 
 ```cpp
 METAL_EXPECT_CLOSE_RELATIVE(2.0, 1.5, 0.25);
@@ -756,11 +756,11 @@ METAL_EXPECT_CLOSE_RELATIVE(2.0, 1.5, 0.25);
 
 This test assert Rhs to be within a relative tolerance to Lhs, i.e. `Lhs = Rhs +/- (Lhs * Tolerance)`.
 
-\param Lhs hand-side value to compare
-\param Rhs hand-side value to compare
-\param Tolerance The tolerated distance between Rhs and Lhs.
+ * Lhs hand-side value to compare
+ * Rhs hand-side value to compare
+ * Tolerance The tolerated distance between Rhs and Lhs.
 
-\par Example
+**Example**
 
 ```cpp
 METAL_ASSERT_CLOSE_RELATIVE(5.0, 0.5, 0.1);
@@ -786,13 +786,13 @@ METAL_ASSERT_CLOSE_RELATIVE(5.0, 0.5, 0.1);
 
 This static test assert Rhs to be within a relative tolerance to Lhs, i.e. `Lhs = Rhs +/- (Lhs * Tolerance)`.
 
-\param Lhs hand-side value to compare
-\param Rhs hand-side value to compare
-\param Tolerance The tolerated distance between Rhs and Lhs.
+ * Lhs hand-side value to compare
+ * Rhs hand-side value to compare
+ * Tolerance The tolerated distance between Rhs and Lhs.
 
-\warning Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. 
+*Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. *
 
-\par Example
+**Example**
 
 ```cpp
 METAL_STATIC_ASSERT_CLOSE_RELATIVE(2.0, 1.8, 0.1);
@@ -818,11 +818,11 @@ METAL_STATIC_ASSERT_CLOSE_RELATIVE(2.0, 1.8, 0.1);
 
 This test expects Rhs to be within a relative tolerance to Lhs, i.e. `Lhs = Rhs +/- (Lhs * Tolerance %)`.
 
-\param Lhs hand-side value to compare
-\param Rhs hand-side value to compare
-\param Tolerance The tolerated distance between Rhs and Lhs.
+ * Lhs hand-side value to compare
+ * Rhs hand-side value to compare
+ * Tolerance The tolerated distance between Rhs and Lhs.
 
-\par Example
+**Example**
 
 ```cpp
 METAL_EXPECT_CLOSE_PERCENT(2.0, 1.5, 25);
@@ -848,11 +848,11 @@ METAL_EXPECT_CLOSE_PERCENT(2.0, 1.5, 25);
 
 This test assert Rhs to be within a relative tolerance to Lhs, i.e. `Lhs = Rhs +/- (Lhs * Tolerance %)`.
 
-\param Lhs hand-side value to compare
-\param Rhs hand-side value to compare
-\param Tolerance The tolerated distance between Rhs and Lhs.
+ * Lhs hand-side value to compare
+ * Rhs hand-side value to compare
+ * Tolerance The tolerated distance between Rhs and Lhs.
 
-\par Example
+**Example**
 
 ```cpp
 METAL_ASSERT_CLOSE_PERCENT(5.0, 0.5, 10);
@@ -878,13 +878,13 @@ METAL_ASSERT_CLOSE_PERCENT(5.0, 0.5, 10);
 
 This static test assert Rhs to be within a relative tolerance to Lhs, i.e. `Lhs = Rhs +/- (Lhs * Tolerance %)`.
 
-\param Lhs hand-side value to compare
-\param Rhs hand-side value to compare
-\param Tolerance The tolerated distance between Rhs and Lhs.
+ * Lhs hand-side value to compare
+ * Rhs hand-side value to compare
+ * Tolerance The tolerated distance between Rhs and Lhs.
 
-\warning Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. 
+*Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. *
 
-\par Example
+**Example**
 
 ```cpp
 METAL_STATIC_ASSERT_CLOSE_PERCENT(2.0, 1.8, 10);
@@ -911,10 +911,10 @@ METAL_STATIC_ASSERT_CLOSE_PERCENT(2.0, 1.8, 10);
 This test expects Lhs to be greater or equal to Rhs, through `operator>=`.
 It provides output of the actual values when used in hosted mode.
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
-\par Example
+**Example**
 
 ```cpp
 METAL_EXPECT_GE(15, 0xF);
@@ -936,8 +936,8 @@ METAL_EXPECT_GE(15, 0xF);
 This test expects Lhs to be greater or equal to Rhs, through `operator>=`.
 It provides output of the actual values when used in hosted mode.
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
 ```cpp
 METAL_ASSERT_GE(4, 0b100);
@@ -962,12 +962,12 @@ This test will succeed if every bit in Lhs is equal to the bit in Rhs at the sam
 
 In hosted mode the output will also be done in binary notation. 
 
-\note The behaviour of shifting signed values is implementation defined.
+*The behaviour of shifting signed values is implementation defined.*
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
-\par Example
+**Example**
 
 ```cpp
 METAL_EXPECT_GE_BITWISE(0b10, 2);
@@ -993,12 +993,12 @@ This test will succeed if every bit in Lhs is equal to the bit in Rhs at the sam
 
 In hosted mode the output will also be done in binary notation. 
 
-\note The behaviour of shifting signed values is implementation defined.
+*The behaviour of shifting signed values is implementation defined. *
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
-\par Example
+**Example**
 
 ```cpp
 METAL_ASSERT_GE_BITWISE(0b10, 2);
@@ -1020,12 +1020,12 @@ METAL_ASSERT_GE_BITWISE(0b10, 2);
 This test expects Lhs to be greater or equal to Rhs, through `operator>=`.
 It provides output of the actual values when used in hosted mode.
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
-\warning Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. 
+*Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. *
  
-\par Example
+**Example**
 
 ```cpp
 METAL_STATIC_ASSERT_GE(3, 0b11);
@@ -1047,12 +1047,12 @@ METAL_STATIC_ASSERT_GE(3, 0b11);
 
 This macro provides a bitwise version of [METAL_STATIC_ASSERT_GE](METAL_STATIC_ASSERT_GE).
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
-\warning Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. 
+*Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. *
 
-\par Example
+**Example**
 
 ```cpp
 METAL_STATIC_ASSERT_GE_BITWISE(3, 0b11);
@@ -1074,10 +1074,10 @@ METAL_STATIC_ASSERT_GE_BITWISE(3, 0b11);
 This test expects Lhs to be lesser or equal to Rhs, through `operator<=`.
 It provides output of the actual values when used in hosted mode.
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
-\par Example
+**Example**
 
 ```cpp
 METAL_EXPECT_LE(15, 0xF);
@@ -1099,8 +1099,8 @@ METAL_EXPECT_LE(15, 0xF);
 This test expects Lhs to be lesser or equal to Rhs, through `operator<=`.
 It provides output of the actual values when used in hosted mode.
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
 ```cpp
 METAL_ASSERT_LE(4, 0b100);
@@ -1125,12 +1125,12 @@ This test will succeed if every bit in Lhs is equal to the bit in Rhs at the sam
 
 In hosted mode the output will also be done in binary notation. 
 
-\note The behaviour of shifting signed values is implementation defined.
+*The behaviour of shifting signed values is implementation defined. *
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
-\par Example
+**Example**
 
 ```cpp
 METAL_EXPECT_LE_BITWISE(0b10, 2);
@@ -1156,12 +1156,12 @@ This test will succeed if every bit in Lhs is equal to the bit in Rhs at the sam
 
 In hosted mode the output will also be done in binary notation. 
 
-\note The behaviour of shifting signed values is implementation defined.
+*The behaviour of shifting signed values is implementation defined. *
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
-\par Example
+**Example**
 
 ```cpp
 METAL_ASSERT_LE_BITWISE(0b10, 2);
@@ -1183,12 +1183,12 @@ METAL_ASSERT_LE_BITWISE(0b10, 2);
 This test expects Lhs to be lesser or equal to Rhs, through `operator<=`.
 It provides output of the actual values when used in hosted mode.
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
-\warning Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. 
+*Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. *
  
-\par Example
+**Example**
 
 ```cpp
 METAL_STATIC_ASSERT_LE(3, 0b11);
@@ -1209,12 +1209,12 @@ METAL_STATIC_ASSERT_LE(3, 0b11);
 
 This macro provides a bitwise version of [METAL_STATIC_ASSERT_LE](METAL_STATIC_ASSERT_LE).
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
-\warning Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. 
+*Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. *
 
-\par Example
+**Example**
 
 ```cpp
 METAL_STATIC_ASSERT_LE_BITWISE(3, 0b11);
@@ -1236,10 +1236,10 @@ METAL_STATIC_ASSERT_LE_BITWISE(3, 0b11);
 This test expects Lhs to be greater than Rhs, through `operator>`.
 It provides output of the actual values when used in hosted mode.
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
-\par Example
+**Example**
 
 ```cpp
 METAL_EXPECT_GREATER(15, 0xE);
@@ -1257,8 +1257,8 @@ METAL_EXPECT_GREATER(15, 0xE);
 This test expects Lhs to be greater than Rhs, through `operator>`.
 It provides output of the actual values when used in hosted mode.
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
 ```cpp
 METAL_ASSERT_GREATER(4, 0b10);
@@ -1276,12 +1276,12 @@ METAL_ASSERT_GREATER(4, 0b10);
 This test expects Lhs to be greater than Rhs, through `operator>`.
 It provides output of the actual values when used in hosted mode.
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
-\warning Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. 
+*Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. *
  
-\par Example
+**Example**
 
 ```cpp
 METAL_STATIC_ASSERT_GREATER(3, 0b10);
@@ -1299,10 +1299,10 @@ METAL_STATIC_ASSERT_GREATER(3, 0b10);
 This test expects Lhs to be lesser than Rhs, through `operator>`.
 It provides output of the actual values when used in hosted mode.
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
-\par Example
+**Example**
 
 ```cpp
 METAL_EXPECT_LESSER(13, 0xF);
@@ -1320,8 +1320,8 @@ METAL_EXPECT_LESSER(13, 0xF);
 This test expects Lhs to be lesser than Rhs, through `operator>`.
 It provides output of the actual values when used in hosted mode.
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
 ```cpp
 METAL_ASSERT_LESSER(1, 0b100);
@@ -1339,12 +1339,12 @@ METAL_ASSERT_LESSER(1, 0b100);
 This test expects Lhs to be lesser than Rhs, through `operator>`.
 It provides output of the actual values when used in hosted mode.
 
-\param Lhs Left  hand-side value to compare.
-\param Rhs Right hand-side value to compare.
+ * Lhs Left  hand-side value to compare.
+ * Rhs Right hand-side value to compare.
 
-\warning Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. 
+*Currently this test is done at compiletime, so that all the other tests cannot be executed on fail. This may change in a future version. *
  
-\par Example
+**Example**
 
 ```cpp
 METAL_STATIC_ASSERT_LESSER(2, 0b11);
@@ -1364,12 +1364,12 @@ This macro provides an equality assertion for two ranges.
 It succeeds if every element in the left-handside container is equal 
 to the one the right side.
 
-\param LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
-\param LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
-\param RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
-\param RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
+ * LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
+ * LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
+ * RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
+ * RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
  
-\par Example C++
+**Example C++**
 
 ```cpp
 std::vector<int> rhs = {1,2,3};
@@ -1377,7 +1377,7 @@ std::vector<int> lhs = {1,2,3};
 METAL_ASSERT_EQUAL_RANGED(rhs.begin(), rhs.end(), lhs.begin(), lhs.end());
 ```
 
-\par Example C
+**Example C**
 
 \code{.c}
 int rhs[3] = {1,2,3};
@@ -1403,12 +1403,12 @@ This macro provides an equality expectation for two ranges.
 It succeeds if every element in the left-handside container is equal 
 to the one the right side.
 
-\param LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
-\param LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
-\param RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
-\param RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
+ * LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
+ * LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
+ * RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
+ * RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
  
-\par Example C++
+**Example C++**
 
 ```cpp
 std::vector<int> rhs = {1,2,3};
@@ -1416,7 +1416,7 @@ std::vector<int> lhs = {1,2,3};
 METAL_EXPECT_EQUAL_RANGED(rhs.begin(), rhs.end(), lhs.begin(), lhs.end());
 ```
 
-\par Example C
+**Example C**
 
 ```c
 int rhs[3] = {1,2,3};
@@ -1442,12 +1442,12 @@ This macro provides a bitwise equality assertion for two ranges.
 It succeeds if every element in the left-handside container is equal 
 to the one the right side.
 
-\param LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
-\param LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
-\param RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
-\param RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
+ * LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
+ * LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
+ * RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
+ * RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
  
-\par Example C++
+**Example C++**
 
 ```cpp
 std::vector<int> rhs = {1,2,3};
@@ -1455,7 +1455,7 @@ std::vector<int> lhs = {1,2,3};
 METAL_ASSERT_EQUAL_BITWISE_RANGED(rhs.begin(), rhs.end(), lhs.begin(), lhs.end());
 ```
 
-\par Example C
+**Example C**
 
 ```c
 int rhs[3] = {1,2,3};
@@ -1481,12 +1481,12 @@ This macro provides a bitwise equality expectation for two ranges.
 It succeeds if every element in the left-handside container is equal 
 to the one the right side.
 
-\param LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
-\param LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
-\param RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
-\param RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
+ * LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
+ * LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
+ * RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
+ * RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
  
-\par Example C++
+**Example C++**
 
 ```cpp
 std::vector<int> rhs = {1,2,3};
@@ -1494,7 +1494,7 @@ std::vector<int> lhs = {1,2,3};
 METAL_EXPECT_EQUAL_BITWISE_RANGED(rhs.begin(), rhs.end(), lhs.begin(), lhs.end());
 ```
 
-\par Example C
+**Example C**
 
 ```c
 int rhs[3] = {1,2,3};
@@ -1520,12 +1520,12 @@ This macro provides an inequality assertion for two ranges.
 It succeeds if one element in the left-handside container is not equal 
 to the one the right side.
 
-\param LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
-\param LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
-\param RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
-\param RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
+ * LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
+ * LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
+ * RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
+ * RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
  
-\par Example C++
+**Example C++**
 
 ```cpp
 std::vector<int> rhs = {1,2,3};
@@ -1533,7 +1533,7 @@ std::vector<int> lhs = {1,2,3};
 METAL_ASSERT_NOT_EQUAL_RANGED(rhs.begin(), rhs.end(), lhs.begin(), lhs.end());
 ```
 
-\par Example C
+**Example C**
 
 ```c
 int rhs[3] = {1,2,3};
@@ -1559,12 +1559,12 @@ This macro provides an inequality expectation for two ranges.
 It succeeds if one element in the left-handside container is not equal 
 to the one the right side.
 
-\param LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
-\param LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
-\param RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
-\param RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
+ * LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
+ * LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
+ * RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
+ * RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
  
-\par Example C++
+**Example C++**
 
 ```cpp
 std::vector<int> rhs = {1,2,3};
@@ -1572,7 +1572,7 @@ std::vector<int> lhs = {1,2,3};
 METAL_EXPECT_NOT_EQUAL_RANGED(rhs.begin(), rhs.end(), lhs.begin(), lhs.end());
 ```
 
-\par Example C
+**Example C**
 
 ```c
 int rhs[3] = {1,2,3};
@@ -1598,12 +1598,12 @@ This macro provides a bitwise inequality assertion for two ranges.
 It succeeds if one element in the left-handside container is not equal 
 to the one the right side.
 
-\param LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
-\param LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
-\param RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
-\param RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
+ * LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
+ * LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
+ * RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
+ * RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
  
-\par Example C++
+**Example C++**
 
 ```cpp
 std::vector<int> rhs = {1,2,3};
@@ -1611,7 +1611,7 @@ std::vector<int> lhs = {1,2,3};
 METAL_ASSERT_NOT_EQUAL_BITWISE_RANGED(rhs.begin(), rhs.end(), lhs.begin(), lhs.end());
 ```
 
-\par Example C
+**Example C**
 
 ```c
 int rhs[3] = {1,2,3};
@@ -1637,12 +1637,12 @@ This macro provides a bitwise inequality expectation for two ranges.
 It succeeds if one element in the left-handside container is not equal 
 to the one the right side.
 
-\param LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
-\param LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
-\param RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
-\param RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
+ * LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
+ * LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
+ * RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
+ * RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
  
-\par Example C++
+**Example C++**
 
 ```cpp
 std::vector<int> rhs = {1,2,3};
@@ -1650,7 +1650,7 @@ std::vector<int> lhs = {1,2,3};
 METAL_EXPECT_NOT_EQUAL_BITWISE_RANGED(rhs.begin(), rhs.end(), lhs.begin(), lhs.end());
 ```
 
-\par Example C
+**Example C**
 
 ```c
 int rhs[3] = {1,2,3};
@@ -1676,13 +1676,13 @@ This macro provides a bitwise equality assertion for two ranges with a tolerance
 It succeeds if one element in the left-handside container is not equal 
 to the one the right side.
 
-\param LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
-\param LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
-\param RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
-\param RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
-\param Tolerance The tolerance of the comparison
+ * LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
+ * LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
+ * RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
+ * RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
+ * Tolerance The tolerance of the comparison
  
-\par Example C++
+**Example C++**
 
 ```cpp
 std::vector<int> rhs = {11,22,33};
@@ -1690,7 +1690,7 @@ std::vector<int> lhs = {12,23,32};
 METAL_ASSERT_CLOSE_RANGED(rhs.begin(), rhs.end(), lhs.begin(), lhs.end(), 1);
 ```
 
-\par Example C
+**Example C**
 
 ```c
 int rhs[3] = {12,25,37};
@@ -1721,13 +1721,13 @@ This macro provides a bitwise equality expectation for two ranges with a toleran
 It succeeds if one element in the left-handside container is not equal 
 to the one the right side.
 
-\param LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
-\param LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
-\param RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
-\param RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
-\param Tolerance The tolerance of the comparison
+ * LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
+ * LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
+ * RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
+ * RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
+ * Tolerance The tolerance of the comparison
  
-\par Example C++
+**Example C++**
 
 ```cpp
 std::vector<int> rhs = {11,22,33};
@@ -1735,7 +1735,7 @@ std::vector<int> lhs = {12,23,32};
 METAL_EXPECT_CLOSE_RANGED(rhs.begin(), rhs.end(), lhs.begin(), lhs.end(), 1);
 ```
 
-\par Example C
+**Example C**
 
 ```c
 int rhs[3] = {12,25,37};
@@ -1766,13 +1766,13 @@ This macro provides a bitwise equality assertion for two ranges with a relative 
 It succeeds if one element in the left-handside container is not equal 
 to the one the right side.
 
-\param LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
-\param LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
-\param RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
-\param RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
-\param Tolerance The tolerance of the comparison
+ * LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
+ * LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
+ * RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
+ * RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
+ * Tolerance The tolerance of the comparison
  
-\par Example C++
+**Example C++**
 
 ```cpp
 std::vector<double> rhs = {1.0, 2.0, 3.0};
@@ -1780,7 +1780,7 @@ std::vector<double> lhs = {1.1, 1.8, 3.3};
 METAL_ASSERT_CLOSE_RELATIVE_RANGED(rhs.begin(), rhs.end(), lhs.begin(), lhs.end(), 0.1);
 ```
 
-\par Example C
+**Example C**
 
 ```c
 double rhs[3] = {1.0, 2.0, 3.0};
@@ -1811,13 +1811,13 @@ This macro provides a bitwise equality expectation for two ranges with a relativ
 It succeeds if one element in the left-handside container is not equal 
 to the one the right side.
 
-\param LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
-\param LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
-\param RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
-\param RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
-\param Tolerance The tolerance of the comparison
+ * LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
+ * LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
+ * RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
+ * RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
+ * Tolerance The tolerance of the comparison
  
-\par Example C++
+**Example C++**
 
 ```cpp
 std::vector<double> rhs = {1.0, 2.0, 3.0};
@@ -1825,7 +1825,7 @@ std::vector<double> lhs = {1.1, 1.8, 3.3};
 METAL_ASSERT_CLOSE_RELATIVE_RANGED(rhs.begin(), rhs.end(), lhs.begin(), lhs.end(), 0.1);
 ```
 
-\par Example C
+**Example C**
 
 ```c
 double rhs[3] = {1.0, 2.0, 3.0};
@@ -1856,13 +1856,13 @@ This macro provides a bitwise equality assertion for two ranges with a relative 
 It succeeds if one element in the left-handside container is not equal 
 to the one the right side.
 
-\param LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
-\param LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
-\param RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
-\param RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
-\param Tolerance The tolerance of the comparison
+ * LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
+ * LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
+ * RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
+ * RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
+ * Tolerance The tolerance of the comparison
  
-\par Example C++
+**Example C++**
 
 ```cpp
 std::vector<double> rhs = {1.0, 2.0, 3.0};
@@ -1870,7 +1870,7 @@ std::vector<double> lhs = {1.1, 1.8, 3.3};
 METAL_ASSERT_CLOSE_PERCENT_RANGED(rhs.begin(), rhs.end(), lhs.begin(), lhs.end(), 10);
 ```
 
-\par Example C
+**Example C**
 
 ```c
 double rhs[3] = {1.0, 2.0, 3.0};
@@ -1901,13 +1901,13 @@ This macro provides a bitwise equality expectation for two ranges with a relativ
 It succeeds if one element in the left-handside container is not equal 
 to the one the right side.
 
-\param LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
-\param LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
-\param RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
-\param RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
-\param Tolerance The tolerance of the comparison
+ * LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
+ * LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
+ * RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
+ * RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
+ * Tolerance The tolerance of the comparison
  
-\par Example C++
+**Example C++**
 
 ```cpp
 std::vector<double> rhs = {1.0, 2.0, 3.0};
@@ -1915,7 +1915,7 @@ std::vector<double> lhs = {1.1, 1.8, 3.3};
 METAL_ASSERT_CLOSE_PERCENT_RANGED(rhs.begin(), rhs.end(), lhs.begin(), lhs.end(), 10);
 ```
 
-\par Example C
+**Example C**
 
 ```c
 double rhs[3] = {1.0, 2.0, 3.0};
@@ -1946,12 +1946,12 @@ This macro provides a greater or equal assertion for two ranges.
 It succeeds if one element in the left-handside container is not equal 
 to the one the right side.
 
-\param LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
-\param LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
-\param RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
-\param RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
+ * LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
+ * LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
+ * RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
+ * RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
  
-\par Example C++
+**Example C++**
 
 ```cpp
 std::vector<int> rhs = {1,4,3};
@@ -1959,7 +1959,7 @@ std::vector<int> lhs = {1,2,3};
 METAL_ASSERT_GE_RANGED(rhs.begin(), rhs.end(), lhs.begin(), lhs.end());
 ```
 
-\par Example C
+**Example C**
 
 ```c
 int rhs[3] = {1,4,3};
@@ -1985,12 +1985,12 @@ This macro provides a greater or equal expectation for two ranges.
 It succeeds if one element in the left-handside container is not equal 
 to the one the right side.
 
-\param LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
-\param LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
-\param RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
-\param RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
+ * LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
+ * LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
+ * RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
+ * RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
  
-\par Example C++
+**Example C++**
 
 ```cpp
 std::vector<int> rhs = {1,3,3};
@@ -1998,7 +1998,7 @@ std::vector<int> lhs = {1,2,3};
 METAL_EXPECT_GE_RANGED(rhs.begin(), rhs.end(), lhs.begin(), lhs.end());
 ```
 
-\par Example C
+**Example C**
 
 ```c
 int rhs[3] = {1,3,3};
@@ -2024,12 +2024,12 @@ This macro provides a bitwise greater or equal assertion for two ranges.
 It succeeds if one element in the left-handside container is not equal 
 to the one the right side.
 
-\param LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
-\param LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
-\param RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
-\param RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
+ * LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
+ * LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
+ * RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
+ * RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
  
-\par Example C++
+**Example C++**
 
 ```cpp
 std::vector<int> rhs = {1,3,3};
@@ -2037,7 +2037,7 @@ std::vector<int> lhs = {1,2,3};
 METAL_ASSERT_GE_BITWISE_RANGED(rhs.begin(), rhs.end(), lhs.begin(), lhs.end());
 ```
 
-\par Example C
+**Example C**
 
 ```c
 int rhs[3] = {1,3,3};
@@ -2063,12 +2063,12 @@ This macro provides a bitwise greater or equal expectation for two ranges.
 It succeeds if one element in the left-handside container is not equal 
 to the one the right side.
 
-\param LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
-\param LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
-\param RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
-\param RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
+ * LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
+ * LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
+ * RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
+ * RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
  
-\par Example C++
+**Example C++**
 
 ```cpp
 std::vector<int> rhs = {1,2,3};
@@ -2076,7 +2076,7 @@ std::vector<int> lhs = {1,1,1};
 METAL_EXPECT_GE_BITWISE_RANGED(rhs.begin(), rhs.end(), lhs.begin(), lhs.end());
 ```
 
-\par Example C
+**Example C**
 
 ```c
 int rhs[3] = {1,3,3};
@@ -2102,12 +2102,12 @@ This macro provides a lesser or equal assertion for two ranges.
 It succeeds if one element in the left-handside container is not equal 
 to the one the right side.
 
-\param LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
-\param LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
-\param RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
-\param RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
+ * LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
+ * LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
+ * RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
+ * RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
  
-\par Example C++
+**Example C++**
 
 ```cpp
 std::vector<int> rhs = {1,1,3};
@@ -2115,7 +2115,7 @@ std::vector<int> lhs = {1,2,3};
 METAL_ASSERT_LE_RANGED(rhs.begin(), rhs.end(), lhs.begin(), lhs.end());
 ```
 
-\par Example C
+**Example C**
 
 ```c
 int rhs[3] = {1,1,3};
@@ -2141,12 +2141,12 @@ This macro provides a lesser or equal expectation for two ranges.
 It succeeds if one element in the left-handside container is not equal 
 to the one the right side.
 
-\param LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
-\param LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
-\param RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
-\param RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
+ * LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
+ * LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
+ * RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
+ * RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
  
-\par Example C++
+**Example C++**
 
 ```cpp
 std::vector<int> rhs = {1,1,3};
@@ -2154,7 +2154,7 @@ std::vector<int> lhs = {1,2,3};
 METAL_EXPECT_LE_RANGED(rhs.begin(), rhs.end(), lhs.begin(), lhs.end());
 ```
 
-\par Example C
+**Example C**
 
 ```c
 int rhs[3] = {1,1,3};
@@ -2180,12 +2180,12 @@ This macro provides a bitwise lesser or equal assertion for two ranges.
 It succeeds if one element in the left-handside container is not equal 
 to the one the right side.
 
-\param LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
-\param LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
-\param RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
-\param RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
+ * LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
+ * LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
+ * RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
+ * RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
  
-\par Example C++
+**Example C++**
 
 ```cpp
 std::vector<int> rhs = {1,1,3};
@@ -2193,7 +2193,7 @@ std::vector<int> lhs = {1,2,3};
 METAL_ASSERT_LE_BITWISE_RANGED(rhs.begin(), rhs.end(), lhs.begin(), lhs.end());
 ```
 
-\par Example C
+**Example C**
 
 ```c
 int rhs[3] = {1,1,3};
@@ -2219,12 +2219,12 @@ This macro provides a bitwise lesser or equal expectation for two ranges.
 It succeeds if one element in the left-handside container is not equal 
 to the one the right side.
 
-\param LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
-\param LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
-\param RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
-\param RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
+ * LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
+ * LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
+ * RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
+ * RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
  
-\par Example C++
+**Example C++**
 
 ```cpp
 std::vector<int> rhs = {1,2,3};
@@ -2232,7 +2232,7 @@ std::vector<int> lhs = {1,3,4};
 METAL_EXPECT_LE_BITWISE_RANGED(rhs.begin(), rhs.end(), lhs.begin(), lhs.end());
 ```
 
-\par Example C
+**Example C**
 
 ```c
 int rhs[3] = {1,3,3};
@@ -2258,12 +2258,12 @@ This macro provides a greater than assertion for two ranges.
 It succeeds if one element in the left-handside container is not equal 
 to the one the right side.
 
-\param LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
-\param LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
-\param RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
-\param RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
+ * LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
+ * LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
+ * RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
+ * RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
  
-\par Example C++
+**Example C++**
 
 ```cpp
 std::vector<int> rhs = {2,4,4};
@@ -2271,7 +2271,7 @@ std::vector<int> lhs = {1,2,3};
 METAL_ASSERT_GREATER_RANGED(rhs.begin(), rhs.end(), lhs.begin(), lhs.end());
 ```
 
-\par Example C
+**Example C**
 
 ```c
 int rhs[3] = {3,4,7};
@@ -2292,12 +2292,12 @@ This macro provides a greater than expectation for two ranges.
 It succeeds if one element in the left-handside container is not equal 
 to the one the right side.
 
-\param LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
-\param LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
-\param RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
-\param RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
+ * LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
+ * LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
+ * RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
+ * RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
  
-\par Example C++
+**Example C++**
 
 ```cpp
 std::vector<int> rhs = {2,3,3};
@@ -2305,7 +2305,7 @@ std::vector<int> lhs = {1,2,3};
 METAL_EXPECT_GREATER_RANGED(rhs.begin(), rhs.end(), lhs.begin(), lhs.end());
 ```
 
-\par Example C
+**Example C**
 
 ```c
 int rhs[3] = {1,3,3};
@@ -2327,12 +2327,12 @@ This macro provides a lesser than assertion for two ranges.
 It succeeds if one element in the left-handside container is not equal 
 to the one the right side.
 
-\param LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
-\param LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
-\param RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
-\param RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
+ * LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
+ * LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
+ * RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
+ * RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
  
-\par Example C++
+**Example C++**
 
 ```cpp
 std::vector<int> rhs = {2,4,4};
@@ -2340,7 +2340,7 @@ std::vector<int> lhs = {3,5,6};
 METAL_ASSERT_LESSER_RANGED(rhs.begin(), rhs.end(), lhs.begin(), lhs.end());
 ```
 
-\par Example C
+**Example C**
 
 ```c
 int rhs[3] = {3,4,7};
@@ -2361,12 +2361,12 @@ This macro provides a lesser than expectation for two ranges.
 It succeeds if one element in the left-handside container is not equal 
 to the one the right side.
 
-\param LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
-\param LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
-\param RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
-\param RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
+ * LhsBegin The begin of the left-hand-side range. In C this is a pointer to an array.
+ * LhsEnd The end of the left-hand-side range (behind the last element). In C this is the size of the array.
+ * RhsBegin The begin of the right-hand-side range. In C this is a pointer to an array.
+ * RhsEnd The end of the right-hand-side range (behind the last element). In C this is the size of the array.
  
-\par Example C++
+**Example C++**
 
 ```cpp
 std::vector<int> rhs = {2,3,3};
@@ -2374,7 +2374,7 @@ std::vector<int> lhs = {3,4,5};
 METAL_EXPECT_LESSER_RANGED(rhs.begin(), rhs.end(), lhs.begin(), lhs.end());
 ```
 
-\par Example C
+**Example C**
 
 ```c
 int rhs[3] = {1,3,3};
@@ -2398,10 +2398,10 @@ be seperated using \xmlonly <macroname>METAL_ENTER_TRY</macroname> and \xmlonly 
 
 \note An exception not listed will still be caught.
 
-\param Code The code to be executed
-\param Exceptions... The set of exceptions.
+ * Code The code to be executed
+ * Exceptions... The set of exceptions.
 
-\par Example 
+**Example** 
 
 ```cpp
 METAL_ASSERT_THROW(std::stoi("invalid string"), std::out_of_range, std::invalid_range);    
@@ -2432,10 +2432,10 @@ be seperated using \xmlonly <macroname>METAL_ENTER_TRY</macroname> and \xmlonly 
 
 \note An exception not listed will still be caught.
 
-\param Code The code to be executed
-\param Exceptions... The set of exceptions.
+ * Code The code to be executed
+ * Exceptions... The set of exceptions.
 
-\par Example 
+**Example** 
 
 ```cpp
 METAL_EXPECT_THROW(std::stoi("invalid string"), std::out_of_range, std::invalid_range);    
@@ -2462,9 +2462,9 @@ This macro does provide an assertion for the throw of any exception.
 If the required code includes commas, it might not compile correctly. To allow this the try and catch expressions can
 be seperated using \xmlonly <macroname>METAL_ENTER_TRY</macroname> and \xmlonly <macroname>METAL_ASSERT_ANY_THROW_EXIT</macroname> \endxmlonly. 
 
-\param Code The code to be executed
+ * Code The code to be executed
 
-\par Example
+**Example**
 
 ```cpp
 METAL_ASSERT_ANY_THROW(std::stoi("invalid string"));
@@ -2490,9 +2490,9 @@ This macro does provide an assertion for the throw of any exception.
 If the required code includes commas, it might not compile correctly. To allow this the try and catch expressions can
 be seperated using \xmlonly <macroname>METAL_ENTER_TRY</macroname> and \xmlonly <macroname>METAL_EXPECT_ANY_THROW_EXIT</macroname> \endxmlonly. 
 
-\param Code The code to be executed
+ * Code The code to be executed
 
-\par Example 
+**Example** 
 
 ```cpp
 METAL_EXPECT_ANY_THROW(std::stoi("invalid string"));
@@ -2518,9 +2518,9 @@ This macro does provide an assertion for the throw of no exception.
 If the required code includes commas, it might not compile correctly. To allow this the try and catch expressions can
 be seperated using \xmlonly <macroname>METAL_ENTER_TRY</macroname> and \xmlonly <macroname>METAL_ASSERT_NO_THROW_EXIT</macroname> \endxmlonly. 
 
-\param Code The code to be executed
+ * Code The code to be executed
 
-\par Example
+**Example**
 
 ```cpp
 METAL_ASSERT_NO_THROW(std::stoi("42"));
@@ -2546,9 +2546,9 @@ This macro does provide an assertion for the throw of no exception.
 If the required code includes commas, it might not compile correctly. To allow this the try and catch expressions can
 be seperated using \xmlonly <macroname>METAL_ENTER_TRY</macroname> and \xmlonly <macroname>METAL_EXPECT_NO_THROW_EXIT</macroname> \endxmlonly. 
 
-\param Code The code to be executed
+ * Code The code to be executed
 
-\par Example
+**Example**
 
 ```cpp
 METAL_EXPECT_NO_THROW(std::stoi("42"));
@@ -2576,7 +2576,7 @@ It expands to `try {`, but documents the intent much clearer.
 
 The seperated syntax is used, when the 
 
-\par Example
+**Example**
 
 ```cpp
 METAL_TRY()
@@ -2608,9 +2608,9 @@ This is the seperate form of \xmlonly <macroname>METAL_ASSERT_THROW</macroname> 
 
 \note An exception not listed will still be caught.
 
-\param Exceptions... The set of exceptions.
+ * Exceptions... The set of exceptions.
 
-\par Example 
+**Example** 
 
 ```cpp
 METAL_ENTER_TRY()
@@ -2642,9 +2642,9 @@ This is the seperate form of \xmlonly <macroname>METAL_EXPECT_THROW</macroname> 
 
 \note An exception not listed will still be caught.
 
-\param Exceptions... The set of exceptions.
+ * Exceptions... The set of exceptions.
 
-\par Example 
+**Example** 
 
 ```cpp
 METAL_ENTER_TRY()
@@ -2673,7 +2673,7 @@ METAL_EXPECT_THROW_EXIT(std::out_of_range, std::invalid_range)
 This macro provides an assertion for the throw of any exception. 
 This is the seperate form of \xmlonly <macroname>METAL_ASSERT_ANY_THROW</macroname> \endxmlonly.
 
-\par Example
+**Example**
 
 ```cpp
 METAL_ENTER_TRY()
@@ -2700,7 +2700,7 @@ METAL_ASSERT_ANY_THROW_EXIT();
 This macro provides an assertion for the throw of any exception. 
 This is the seperate form of \xmlonly <macroname>METAL_EXPECT_ANY_THROW</macroname> \endxmlonly.
 
-\par Example
+**Example**
 
 ```cpp
 METAL_ENTER_TRY()
@@ -2727,7 +2727,7 @@ METAL_EXPECT_ANY_THROW_EXIT();
 This macro provides an assertion for the throw of no exception. 
 This is the seperate form of \xmlonly <macroname>METAL_ASSERT_NO_THROW</macroname> \endxmlonly.
 
-\par Example
+**Example**
 
 ```cpp
 METAL_ENTER_TRY()
@@ -2754,7 +2754,7 @@ METAL_ASSERT_NO_THROW_EXIT()
 This macro provides an assertion for the throw of no exception. 
 This is the seperate form of \xmlonly <macroname>METAL_EXPECT_NO_THROW</macroname> \endxmlonly.
 
-\par Example
+**Example**
 
 ```cpp
 METAL_ENTER_TRY()
@@ -2805,7 +2805,7 @@ This macro can be used to expect the execution of a certain line.
 This macro can be used to assert a certain line is not executed. Fails
 when executed.
    
-\par example
+**Example **
    
 ```cpp
 if (false)
@@ -2822,7 +2822,7 @@ if (false)
 This macro can be used to assert a certain line is not executed. Fails
 when executed.
    
-\par example
+**Example **
    
 ```cpp
 if (false)
@@ -2839,9 +2839,9 @@ if (false)
 This macro declares an expression as a critical test. This means, that
 in hosted mode, the current test case will be aborted.
 
-\warning Critical test abortion on fail does only work in hosted mode.
+* Critical test abortion on fail does only work in hosted mode.*
 
-\param Check The actual check
+ * Check The actual check
 
 **Example**
 
