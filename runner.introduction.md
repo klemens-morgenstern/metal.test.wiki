@@ -8,7 +8,7 @@ several libraries for testing and analyzation.
  * Extension facilities
  * Launch gdb-server in the same command
 
-# Example]
+# Example
 As an example (*The `^` is a linebreak in the command*), we take a given arm elf with openocd through the dbg-runner, using our [exit-code](runner.plugins/#exit-code) and [newlib](runner.plugins.newlib-system-calls) plugins.
 
 
