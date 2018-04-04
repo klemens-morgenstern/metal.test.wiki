@@ -22,7 +22,7 @@ When used with the right plugins, an application run via openocd or qemu behaves
 
 # Tool overview
 
-## [metal.runner](runner/introduction)
+## [metal.runner](runner.introduction)
 
 The runner is the core module of the toolest, it allows automated execution of the debugger. This can be used with plugins, so that custom functionality can be added to breakpoints. The main application is for the automated executing tests on remote targets, such as embedded platforms.
 It comes with two plugins for embedded targets:
@@ -32,12 +32,12 @@ It comes with two plugins for embedded targets:
 
 When used with these two plugins an embedded application can be run on target, but behaves as if it were run locally. In addition the calltrace & backend provide part of the functionality as part as runner plugins.
 
-## [metal.backend](backend/introduction)
+## [metal.backend](backend.introduction)
 
 We provide a very light weight test backend, for use with the `metal.runner` . When used without the debugger, it will only yield a binary result, while it will provide very detailed information through the debugger.
 This means that it can be used with the same assertions in hosted as well as standalone mode.
 
-## [metal.calltrace](calltrace/introduction)
+## [metal.calltrace](calltrace.introduction)
 
 The calltrace provides a way to assert a certain call sequence for functions. Combined with the `metal.runner` it can be used to log function calls and add profiling.
 
