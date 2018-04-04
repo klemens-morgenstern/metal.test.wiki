@@ -8,6 +8,6 @@ out solution will run faster, because it uses a small buffer.
 
 For more information on semihosting see
  
-*[Arm InfoCenter](http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.dui0205g/Bgbjjgij.html)
-*[Keil Arm](http://www.keil.com/support/man/docs/armcc/armcc_pge1358787046598.htm)
-*[Gnu-Arm-Eclipse](https://mcuoneclipse.com/2014/09/11/semihosting-with-gnu-arm-embedded-launchpad-and-gnu-arm-eclipse-debug-plugins/)
+ * [Arm InfoCenter](http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.dui0205g/Bgbjjgij.html)
+ * [Keil Arm](http://www.keil.com/support/man/docs/armcc/armcc_pge1358787046598.htm)
+ * [Gnu-Arm-Eclipse](https://mcuoneclipse.com/2014/09/11/semihosting-with-gnu-arm-embedded-launchpad-and-gnu-arm-eclipse-debug-plugins/)
