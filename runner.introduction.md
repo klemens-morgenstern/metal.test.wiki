@@ -13,7 +13,7 @@ As an example (*The `^` is a linebreak in the command*), we take a given arm elf
 
 
 ```
-metal-gdb-runner --gdb=arm-none-eabi-gdb --exe=arm-test.elf --lib metal-newlib-syscalls metal-exitcode ^
+metal.runner --gdb=arm-none-eabi-gdb --exe=arm-test.elf --lib metal-newlib-syscalls metal-exitcode ^
     --remote localhost:3333 --init-script openocd --other "openocd -f interface/stlink-v2.cfg -f target/stm32f4x.cfg -c init"
 ```
 

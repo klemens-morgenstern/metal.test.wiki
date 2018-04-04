@@ -50,9 +50,9 @@ and a config file with the following
 the follwing commands are equal:
 
 ```
-metal-dbg-runner --exe=test.exe
-metal-dbg-runner --config-file=config-file
-metal-dbg-runner @response-file
+metal.runner --exe=test.exe
+metal.runner --config-file=config-file
+metal.runner @response-file
 ```
 
 This also works for plugin-provided commands. 
@@ -65,7 +65,7 @@ The gbd-command can be set explicitly, if the location might need to be changed 
 
 To pass arguments directly to gdb, you can pass parameter directly to it, using `--dbg-args`.
 
-*note You will have to put the parameter list into quotes like `metal-dbg-runner --dbg=arm-none-eabi-gdb --dbg-args="-b 57.600"*
+*note You will have to put the parameter list into quotes like `metal.runner --dbg=arm-none-eabi-gdb --dbg-args="-b 57.600"*
 
 # Executable]
 
@@ -73,7 +73,7 @@ The executable Argument is required, and does not require to be executable on th
 
 
 ```
-metal-dbg-runner --exe=test.exe --args arg1 arg2
+metal.runner --exe=test.exe --args arg1 arg2
 ```
 
 *If you use an embedded target, the exe needs to be the `elf` file, not the `hex`. The debu symbols will not be loaded into the rom.*
@@ -81,7 +81,7 @@ metal-dbg-runner --exe=test.exe --args arg1 arg2
 This argument can also be used as an positional argument, together with the `gdb` argument.
 
 ```
-metal-dbg-runner gdb test.exe
+metal.runner gdb test.exe
 ```
 
 
@@ -91,7 +91,7 @@ The dbg-runner provides log files, which describes the inner workings of the dbg
 runner.
 
 ```
-metal-dbg-runner --exe=test.exe --log=logfile.txt
+metal.runner --exe=test.exe --log=logfile.txt
 ```
 
 # Debug output
@@ -100,7 +100,7 @@ The debug option will switch on the output of the verbatim interaction between t
 purpose is for debugging plugin development.
 
 ```
-metal-dbg-runner --exe=test.exe --debug
+metal.runner --exe=test.exe --debug
 ```
 
 # Breakpoint Plugins
@@ -108,7 +108,7 @@ metal-dbg-runner --exe=test.exe --debug
 This option is used to provide plugins. It can either be the path of a plugin binary or the name of a provided one.
 
 ```
-metal-dbg-runner --exe=test.exe --lib metal-newlib-syscalls ../bin/my-test-plugin.dll
+metal.runner --exe=test.exe --lib metal-newlib-syscalls ../bin/my-test-plugin.dll
 ```
 
 *The dbg-runner looks in it's own directory for a fitting library, and trying to put `lib` in front and either `.dll` or `.so` in the back. That means 
@@ -119,7 +119,7 @@ that `exit-code` will also look for `libexit-code.dll` or `libexit-code.so`*
 In order to simplify remote execution the `--remote` property is provided, which is simply forwarded to `dbg` to allow remote debugging.
 
 ```
-metal-dbg-runner --exe=test.elf --remote=127.0.0.1:3333
+metal.runner --exe=test.elf --remote=127.0.0.1:3333
 ```
 
 # Other processes]
@@ -128,7 +128,7 @@ In order to simplify launching of gdb servers like `openocd`, they can be passed
 before `gdb` and will be terminated after `gdb` exits.
 
 ```
-metal-dbg-runner --exe=test.exe --other "process1 --option" "process2 --option"
+metal.runner --exe=test.exe --other "process1 --option" "process2 --option"
 ```
 
 # Initialization Scripts
@@ -145,5 +145,5 @@ The timeout options allows the setting of a timeout in seconds, which's default 
 remote debugging, but the maximal time between two breakpoint occurrences. It can be disable by setting it to zero.
 
 ```
-metal-dbg-runner --exe=test.exe --timeout 20
+metal.runner --exe=test.exe --timeout 20
 ```
