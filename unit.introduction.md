@@ -1,5 +1,3 @@
-[section:introduction Introduction]
-
 `metal.test.backend` is a very light-weight unit-testing library for gcc, to be used with metal.runner. It's purpose is to allow fast and simple unit-testing on embedded systems. 
 It can be used without the metal.runner, having minimal functionality.   
 
