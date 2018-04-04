@@ -14,14 +14,6 @@ Our provided source-file `calltrace.c` does implement those functions and connec
 The calltrace allows to trace the calls of a certain function. The calltrace is registered for a certain function, 
 which means that it will only check what this function calls, but not nested calls.
 
-[import ../example/start.cpp]
-[import ../example/start_c.c]
-
-[table:header_table Simple Example
-    [[C++] [C] [UML]]
-    [[[start_example]] [[start_example_c]] ['''<imagedata fileref="images/ct.svg"/>''']]
-]
-
 ## `C++`
 
 ```cpp
@@ -99,11 +91,6 @@ several calltrace can be used at once.
 
 Given that subcalls might be of interest the calltracing can be stacked. So we can extend the test given in the previous section by adding more 
 detailed calltraces.
-
-[table:header_table Nested Example
-    [[C++] [C] [UML]]
-    [[[start_example_ext]] [[start_example_ext_c]] ['''<imagedata fileref="images/ct_ext.svg"/>''']]
-]
 
 ## `C++`
 
@@ -423,10 +410,6 @@ calltrace<2> ct{&func2,
 
 To easen that this library provides a set of types that allow you to easier select overloaded functions. Please see the __reference__ for more details.
 
-
-[def fn [classref metal::test::fn fn]]
-[def mem_fn [classref metal::test::mem_fn mem_fn]]
-[def mem_fn_c [classref metal::test::mem_fn_c mem_fn_c]]
 
 ```
 calltrace<4> ct{&func,
