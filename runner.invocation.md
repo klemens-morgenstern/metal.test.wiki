@@ -22,11 +22,10 @@ Option | Shortcut | Description | Value type | Default
 `--source-dir`  | `S` | Folder to look for sources | path | *none*
 `--init-script` | `I` | The init script(s) for the debugger initialization] [multiple paths | *none*
 `--help`        | `H` | List all parameters, including those of plugins, then do nothing | bool switch | *disabled*
-]
 
-[important The parameter `exe` is required]
+**The parameter `exe` is required.**
 
-[note You can also use `stderr` and `stdout` instead of a filename for `log`].
+*You can also use `stderr` and `stdout` instead of a filename for `log`.*
 
 # Config File
 
