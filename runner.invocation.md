@@ -67,7 +67,7 @@ To pass arguments directly to gdb, you can pass parameter directly to it, using 
 
 *note You will have to put the parameter list into quotes like `metal.runner --dbg=arm-none-eabi-gdb --dbg-args="-b 57.600"*
 
-# Executable]
+# Executable
 
 The executable Argument is required, and does not require to be executable on the hosting machine. Additionally arguments for the main program may be passed.
 
@@ -122,7 +122,7 @@ In order to simplify remote execution the `--remote` property is provided, which
 metal.runner --exe=test.elf --remote=127.0.0.1:3333
 ```
 
-# Other processes]
+# Other processes
 
 In order to simplify launching of gdb servers like `openocd`, they can be passed via the `--other` option. That will cause the process to be launched
 before `gdb` and will be terminated after `gdb` exits.
