@@ -32,9 +32,9 @@ It comes with two plugins for embedded targets:
 
 When used with these two plugins an embedded application can be run on target, but behaves as if it were run locally. In addition the calltrace & backend provide part of the functionality as part as runner plugins.
 
-## [metal.backend](backend.introduction)
+## [metal.unit](backend.introduction)
 
-We provide a very light weight test backend, for use with the `metal.runner` . When used without the debugger, it will only yield a binary result, while it will provide very detailed information through the debugger.
+We provide a very light weight unit test library, for use with the `metal.runner` . When used without the debugger, it will only yield a binary result, while it will provide very detailed information through the debugger.
 This means that it can be used with the same assertions in hosted as well as standalone mode.
 
 ## [metal.calltrace](calltrace.introduction)
