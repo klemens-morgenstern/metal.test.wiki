@@ -17,9 +17,10 @@ int main(int argc, char *argv[])
 {
     int i = 41;
     i++;
-
+    
+    METAL_SERIAL_INIT();
     METAL_SERIAL_ASSERT_EQUAL(i, 42);
-	METAL_SERIAL_TEST_EXIT(); //report the result
+    METAL_SERIAL_TEST_EXIT(); //report the result
     return 0;
 }
 
