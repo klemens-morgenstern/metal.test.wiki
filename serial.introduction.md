@@ -1,4 +1,4 @@
-`metal.test.unit` is an ultra light-weight unit-testing library for gcc, to be used with a serial port or any interface the provides a byte stream. It's purpose is to allow fast and simple unit-testing on embedded systems that do not provide debugger access.
+`metal.serial` is an ultra light-weight unit-testing library for gcc, to be used with a serial port or any interface the provides a byte stream. It's purpose is to allow fast and simple unit-testing on embedded systems that do not provide debugger access.
 
  * two test levels (assertion/expecation)
  * log messages
