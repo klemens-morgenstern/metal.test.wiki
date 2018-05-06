@@ -20,7 +20,7 @@ Option | Shortcut | Description | Value type | Default
 `--debug`       | `D` | Enable the debug log, i.e. put the whole gdb-communication into the log | bool switch | *disabled*
 `--timeout`     | `T` | Communication Timeout [s] | single int] | `10`
 `--source-dir`  | `S` | Folder to look for sources | path | *none*
-`--init-script` | `I` | The init script(s) for the debugger initialization] [multiple paths | *none*
+`--init-script` | `I` | The init script(s) for the debugger initialization | multiple paths | *none*
 `--help`        | `H` | List all parameters, including those of plugins, then do nothing | bool switch | *disabled*
 
 **The parameter `exe` is required.**

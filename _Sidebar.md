@@ -16,3 +16,7 @@
  * [Calltrace FAQ](calltrace.faq)
  * [Calltrace Plugin](calltrace.plugin)
  * [Calltrace Reference](calltrace.reference)
+ * [Serial Introduction](serial.introduction)
+ * [Serial Tutorial](serial.tutorial)
+ * [Serial Invocation](serial.invocation)
+ * [Serial Reference](serial.reference)

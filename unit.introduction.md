@@ -1,4 +1,4 @@
-`metal.test.backend` is a very light-weight unit-testing library for gcc, to be used with metal.runner. It's purpose is to allow fast and simple unit-testing on embedded systems. 
+`metal.test.unit` is a very light-weight unit-testing library for gcc, to be used with metal.runner. It's purpose is to allow fast and simple unit-testing on embedded systems. 
 It can be used without the metal.runner, having minimal functionality.   
 
  * two test levels (assertion/expecation)
@@ -9,7 +9,7 @@ It can be used without the metal.runner, having minimal functionality.
  * success indication through the exit-code
  * C and C++ implementation
 
-Here's a simple example of a test with `metal.test.backend`:
+Here's a simple example of a test with `metal.test.unit`:
 
 ```cpp
 #include <metal/unit.hpp>
@@ -24,7 +24,7 @@ int main(int argc, char *argv[])
 }
 ```
 
-Using the `metal.gdb.runner` we can launch the test on a remote arm device, which would look like this:
+Using the `metal.runner` we can launch the test on a remote arm device, which would look like this:
 
 ```
 metal.runner --debug --gdb=arm-none-eabi-gdb --exe=test.elf --lib metal-test-backend metal-exitcode --remote localhost:3333 --other "openocd -f ..\scripts\interface\stlink-v2.cfg -f ..\scripts\target\stm32f4x.cfg -c init"

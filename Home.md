@@ -41,3 +41,6 @@ This means that it can be used with the same assertions in hosted as well as sta
 
 The calltrace provides a way to assert a certain call sequence for functions. Combined with the `metal.runner` it can be used to log function calls and add profiling.
 
+## [metal.serial)(serial.introduction)
+
+For debugger-less applications, e.g. scenarios that only have byte output through a serial-port, `metal.serial` provides low level test library. It works by minimizing the output of the actual application and retreiving all possible data from the source files.
